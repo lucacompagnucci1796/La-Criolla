@@ -35,7 +35,7 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 ul,ol{list-style:none}
 :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
-.hero :focus-visible,.site-header :focus-visible,.footer :focus-visible,.drawer :focus-visible{outline-color:var(--sky)}
+.hero :focus-visible,.footer :focus-visible,.drawer :focus-visible{outline-color:var(--sky)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:3000;background:var(--ivory);color:var(--navy);padding:10px 16px}
 .skip:focus{left:8px}
@@ -73,21 +73,28 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--navy);line-heig
 .logo-crop img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* ---------- Encabezado ---------- */
-.site-header{position:sticky;top:0;z-index:100;background:var(--navy);color:var(--ivory);border-bottom:1px solid rgba(148,210,242,.18)}
+.site-header{position:sticky;top:0;z-index:100;color:var(--navy);background:#6FA8DC;box-shadow:0 3px 8px rgba(1,26,55,.35);overflow:hidden}
+.flag{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.site-header .bar{position:relative;z-index:1} /* franjas de la bandera argentina */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--head-h)}
-.brand{display:block;width:104px;opacity:0;pointer-events:none;transition:opacity .35s}
-.site-header.show-logo .brand{opacity:1;pointer-events:auto}
-.logo-mini{width:100%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);flex:none}
+.sun{width:46px;height:46px;will-change:transform;filter:drop-shadow(0 1px 1px rgba(1,26,55,.25))}
+.brand-name{display:none;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.5rem;line-height:1;white-space:nowrap;opacity:0;transition:opacity .35s}
+.site-header.show-logo .brand-name{opacity:1}
 .nav{display:none}
 .bar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
-.city-switch{display:inline-flex;border:1px solid rgba(245,240,231,.4);border-radius:2px;overflow:hidden}
-.city-switch button{background:transparent;border:0;padding:8px 14px;min-height:38px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ivory);cursor:pointer;transition:background .2s,color .2s}
-.city-switch button[aria-pressed="true"]{background:var(--bordo);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(245,240,231,.55)}
-.cart-link{display:none;align-items:center;gap:8px;text-decoration:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ivory);padding:8px 0}
+.city-switch{display:inline-flex;border:1px solid var(--navy);background:var(--navy);border-radius:2px;overflow:hidden}
+.city-switch button{background:#fff;border:0;padding:8px 14px;min-height:38px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--navy);cursor:pointer;transition:background .2s,color .2s}
+.city-switch button[data-city-set="bogota"]{background:var(--bordo);color:var(--ivory)}
+.city-switch button[data-city-set="medellin"]{background:var(--navy);color:var(--ivory)}
+.city-switch button[aria-pressed="false"]{opacity:.78}
+.city-switch button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ivory)}
+.drawer .city-switch{border-color:rgba(245,240,231,.6)}
+.cart-link{display:none;align-items:center;gap:8px;text-decoration:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--navy);padding:8px 4px}
 .cart-link b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--bordo);box-shadow:inset 0 0 0 1px rgba(245,240,231,.6);color:var(--ivory);font-size:.72rem;letter-spacing:0}
-.cart-link b[data-zero="true"]{background:transparent;border:1px solid rgba(245,240,231,.45);color:var(--ivory)}
+.cart-link b[data-zero="true"]{background:transparent;box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy)}
 .burger{background:none;border:0;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
-.burger span{width:24px;height:1.5px;background:var(--ivory);transition:transform .3s,opacity .3s}
+.burger span{width:24px;height:2px;background:var(--navy);transition:transform .3s,opacity .3s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
@@ -310,6 +317,7 @@ input.invalid,select.invalid{border-color:#b0482b}
 
 /* ===================== Tablet ===================== */
 @media (min-width:640px){
+  .brand-name{display:block}
   .section{padding:92px 0}
   .hero-cta{flex-direction:row;justify-content:center;max-width:none}
   .row2{grid-template-columns:1fr 1fr}
@@ -324,13 +332,12 @@ input.invalid,select.invalid{border-color:#b0482b}
 
 /* ===================== Escritorio ===================== */
 @media (min-width:960px){
-  :root{--head-h:76px}
+  :root{--head-h:84px}
   html{scroll-padding-top:calc(var(--head-h) + 8px)}
   .burger,.drawer{display:none}
-  .brand{width:130px}
   .nav{display:flex;gap:30px;margin-left:34px;margin-right:auto}
-  .nav a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-decoration:none;color:var(--ivory);padding:8px 0;border-bottom:1px solid transparent;transition:border-color .25s,color .25s}
-  .nav a:hover,.nav a.active{border-bottom-color:var(--sky)}
+  .nav a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;text-decoration:none;color:var(--navy);padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .25s,color .25s}
+  .nav a:hover,.nav a.active{border-bottom-color:var(--bordo)}
   .bar-right{margin-left:0;gap:22px}
   .cart-link{display:inline-flex}
   .hero-grid{padding:44px 0 88px}
