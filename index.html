@@ -3,440 +3,382 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Criolla · Cocina Argentina · Bogotá y Medellín</title>
-<meta name="description" content="Empanadas argentinas (carne, caprese y vegetarianas) y facturas argentinas. Pedidos por cantidades y para eventos en Bogotá y Medellín.">
-<meta name="theme-color" content="#7A1020">
+<title>La Criolla · Cocina Argentina por encargo · Bogotá y Medellín</title>
+<meta name="description" content="Cocina argentina artesanal por encargo: empanadas horneadas, alfajorcitos de maicena, facturas, cookies y focaccia. Pedidos por cantidad y para eventos en Bogotá y Medellín.">
+<meta name="theme-color" content="#172B45">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Criolla · Cocina Argentina">
+<meta property="og:description" content="Cocina argentina artesanal por encargo. Pedidos por cantidad y para eventos en Bogotá y Medellín.">
+<meta property="og:locale" content="es_CO">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='26' fill='%23E8A93A'/%3E%3C/svg%3E">
+<link rel="icon" href="public/images/logo-la-criolla-640.webp" type="image/webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "La Criolla · Cocina Argentina",
+  "description": "Cocina argentina artesanal por encargo, con pedidos por cantidad y para eventos.",
+  "areaServed": ["Bogotá", "Medellín"],
+  "contactPoint": [
+    { "@type": "ContactPoint", "contactType": "pedidos", "telephone": "+57 302 257 4270", "areaServed": "Bogotá", "availableLanguage": "es" },
+    { "@type": "ContactPoint", "contactType": "pedidos", "telephone": "+54 9 11 2703-4558", "areaServed": "Medellín", "availableLanguage": "es" }
+  ]
+}
+</script>
 </head>
 <body>
 
-<!-- Íconos y sol reutilizables -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="sun" viewBox="0 0 200 200">
-      <g fill="#E8A93A">
-        <path id="ray" d="M100 6 L107 50 L93 50 Z"/>
-        <use href="#ray" transform="rotate(15 100 100)"/><use href="#ray" transform="rotate(30 100 100)"/><use href="#ray" transform="rotate(45 100 100)"/>
-        <use href="#ray" transform="rotate(60 100 100)"/><use href="#ray" transform="rotate(75 100 100)"/><use href="#ray" transform="rotate(90 100 100)"/>
-        <use href="#ray" transform="rotate(105 100 100)"/><use href="#ray" transform="rotate(120 100 100)"/><use href="#ray" transform="rotate(135 100 100)"/>
-        <use href="#ray" transform="rotate(150 100 100)"/><use href="#ray" transform="rotate(165 100 100)"/><use href="#ray" transform="rotate(180 100 100)"/>
-        <use href="#ray" transform="rotate(195 100 100)"/><use href="#ray" transform="rotate(210 100 100)"/><use href="#ray" transform="rotate(225 100 100)"/>
-        <use href="#ray" transform="rotate(240 100 100)"/><use href="#ray" transform="rotate(255 100 100)"/><use href="#ray" transform="rotate(270 100 100)"/>
-        <use href="#ray" transform="rotate(285 100 100)"/><use href="#ray" transform="rotate(300 100 100)"/><use href="#ray" transform="rotate(315 100 100)"/>
-        <use href="#ray" transform="rotate(330 100 100)"/><use href="#ray" transform="rotate(345 100 100)"/>
-      </g>
-      <circle cx="100" cy="100" r="47" fill="#E8A93A"/><circle cx="100" cy="100" r="36" fill="#F2B84B" stroke="#C98A1E" stroke-width="2"/>
-      <path d="M86 94q4-4 8 0M106 94q4-4 8 0M100 98v10q-3 2-6 0M90 116q10 7 20 0" fill="none" stroke="#B87814" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
-<!-- Barra superior -->
-<div class="topbar">
-  <span>Pedidos por cantidades y para eventos</span>
-  <span class="sep">·</span>
-  <span>Bogotá y Medellín</span>
-  <span class="sep d-only">·</span>
-  <a class="d-only" href="https://wa.me/573022574270" target="_blank" rel="noopener">+57 302 257 4270</a>
-</div>
+<a class="skip" href="#catalogo">Saltar al catálogo</a>
 
-<!-- Navegación -->
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <nav class="menu menu-l" aria-label="Principal izquierda">
-      <a href="#carta">Carta</a>
-      <a href="#pedido">Haz tu pedido</a>
-      <a href="#eventos">Eventos</a>
-    </nav>
-
-    <a href="#inicio" class="brand" aria-label="La Criolla, inicio">
-      <img src="img/logo.jpg" alt="La Criolla · Cocina Argentina" class="brand-logo"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="brand-fallback" style="display:none">
-        <svg class="brand-sun" aria-hidden="true"><use href="#sun"/></svg>
-        <span><b>La Criolla</b><small>Cocina Argentina</small></span>
+<!-- ============ ENCABEZADO (azul marino) ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="La Criolla · Cocina Argentina, ir al inicio">
+      <span class="logo-crop logo-mini" aria-hidden="true">
+        <img src="public/images/logo-la-criolla-640.webp" width="640" height="360" alt="" decoding="async">
       </span>
     </a>
 
-    <nav class="menu menu-r" id="menuR" aria-label="Principal derecha">
-      <a href="#cobertura">Cobertura</a>
-      <a href="#faq">Preguntas</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#cocina">Nuestra cocina</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#como-pedir">Cómo pedir</a>
       <a href="#contacto">Contacto</a>
-      <a class="btn btn-wa sm nav-wa" href="https://wa.me/573022574270" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
     </nav>
 
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    <div class="bar-right">
+      <div class="city-switch" role="group" aria-label="Elige tu ciudad">
+        <button type="button" data-city-set="bogota" aria-pressed="true">Bogotá</button>
+        <button type="button" data-city-set="medellin" aria-pressed="false">Medellín</button>
+      </div>
+      <a class="cart-link" href="#pedido" aria-label="Ir a mi pedido">
+        <span>Mi pedido</span><b id="navCount" aria-hidden="true">0</b>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
 <!-- Menú móvil -->
 <div class="drawer" id="drawer" aria-hidden="true">
-  <a href="#carta">Carta</a>
-  <a href="#pedido">Haz tu pedido</a>
-  <a href="#eventos">Eventos</a>
-  <a href="#cobertura">Cobertura</a>
-  <a href="#faq">Preguntas</a>
-  <a href="#contacto">Contacto</a>
-  <a class="btn btn-wa" href="https://wa.me/573022574270" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+  <nav aria-label="Menú móvil">
+    <a href="#cocina">Nuestra cocina</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#pedido">Mi pedido</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#como-pedir">Cómo pedir</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="drawer-city">
+    <p>Tu ciudad</p>
+    <div class="city-switch" role="group" aria-label="Elige tu ciudad">
+      <button type="button" data-city-set="bogota" aria-pressed="true">Bogotá</button>
+      <button type="button" data-city-set="medellin" aria-pressed="false">Medellín</button>
+    </div>
+  </div>
 </div>
 
-<main>
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <img class="hero-bg" src="https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&fit=crop&w=1800&q=80"
-       alt="Empanadas doradas servidas en un plato" fetchpriority="high" onerror="this.style.display='none'">
-  <div class="hero-shade"></div>
-  <div class="wrap hero-in">
+<main id="contenido">
+
+<!-- ============ INICIO / HERO ============ -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow light"><span class="line"></span>Cocina Argentina</p>
-      <h1>Empanadas y facturas <em>con alma criolla</em></h1>
-      <p class="lead">Para tu mesa de todos los días o para tu próximo evento. Pedidos por cantidades en <strong>Bogotá</strong> y <strong>Medellín</strong>.</p>
+      <div class="logo-crop hero-logo" id="heroLogo">
+        <picture>
+          <source type="image/webp" srcset="public/images/logo-la-criolla-640.webp 640w, public/images/logo-la-criolla-1200.webp 1200w" sizes="(min-width: 900px) 560px, 92vw">
+          <img src="public/images/logo-la-criolla.png" width="1476" height="830" alt="La Criolla · Cocina Argentina" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <h1 id="h1">La Criolla · Cocina argentina artesanal, hecha por encargo</h1>
+      <p class="hero-tag">Hecha por encargo, con presentación cuidada.</p>
       <div class="hero-cta">
-        <a href="#pedido" class="btn btn-gold">Armar mi pedido</a>
-        <a href="#eventos" class="btn btn-outline-light">Cotizar un evento</a>
+        <a class="btn btn-light" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-outline-light" href="#eventos">Consultar para un evento</a>
       </div>
     </div>
-  </div>
-  <svg class="hero-sun" aria-hidden="true"><use href="#sun"/></svg>
-</section>
 
-<!-- Franja de confianza -->
-<section class="trust">
-  <div class="wrap trust-in">
-    <div><b>Recetas argentinas</b><span>Empanadas y facturas clásicas</span></div>
-    <div><b>Pedidos por cantidades</b><span>Con descuento por volumen</span></div>
-    <div><b>Eventos a medida</b><span>Cotización personalizada</span></div>
-    <div><b>Bogotá y Medellín</b><span>Entrega en ambas ciudades</span></div>
   </div>
-</section>
-
-<!-- Mosaico de categorías -->
-<section class="section" id="variedad">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="eyebrow"><span class="line"></span>Nuestra variedad<span class="line"></span></p>
-      <h2>Lo mejor de la mesa argentina</h2>
-    </header>
-    <div class="mosaic">
-      <a href="#carta" class="tile reveal" data-go="empanadas">
-        <img src="https://images.unsplash.com/photo-1774971343509-d575ec6bd3af?auto=format&fit=crop&w=900&q=80" alt="Empanadas de carne" loading="lazy" onerror="imgFail(this,'Empanadas de carne')">
-        <span class="tile-t"><b>Empanadas de carne</b><i>Ver carta <svg class="ico"><use href="#i-arrow"/></svg></i></span>
-      </a>
-      <a href="#carta" class="tile reveal" data-go="empanadas">
-        <img src="https://images.unsplash.com/photo-1751022910690-b7702d897e15?auto=format&fit=crop&w=900&q=80" alt="Tomate, mozzarella y albahaca" loading="lazy" onerror="imgFail(this,'Empanadas caprese')">
-        <span class="tile-t"><b>Empanadas caprese</b><i>Ver carta <svg class="ico"><use href="#i-arrow"/></svg></i></span>
-      </a>
-      <a href="#carta" class="tile reveal" data-go="empanadas">
-        <img src="https://images.unsplash.com/photo-1767065625953-e45e73416f37?auto=format&fit=crop&w=900&q=80" alt="Empanadas vegetarianas" loading="lazy" onerror="imgFail(this,'Empanadas vegetarianas')">
-        <span class="tile-t"><b>Empanadas vegetarianas</b><i>Ver carta <svg class="ico"><use href="#i-arrow"/></svg></i></span>
-      </a>
-      <a href="#carta" class="tile reveal" data-go="facturas">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Facturas_en_plato_%28cropped%29.jpg?width=900" alt="Facturas argentinas" loading="lazy" onerror="imgFail(this,'Facturas argentinas')">
-        <span class="tile-t"><b>Facturas argentinas</b><i>Ver carta <svg class="ico"><use href="#i-arrow"/></svg></i></span>
-      </a>
+  <div class="hero-note">
+    <div class="wrap">
+      <span>Pedidos por cantidad</span><i aria-hidden="true"></i>
+      <span>Con anticipación</span><i aria-hidden="true"></i>
+      <span>Bogotá y Medellín</span>
     </div>
   </div>
 </section>
 
-<!-- CARTA -->
-<section class="section soft" id="carta">
+<!-- ============ NUESTRA COCINA ============ -->
+<section class="section" id="cocina" aria-labelledby="cocina-t">
+  <div class="wrap about">
+    <div class="about-text reveal">
+      <p class="kicker">Nuestra cocina</p>
+      <h2 id="cocina-t">Una cocina pensada para compartir.</h2>
+      <p class="lead">La Criolla es cocina artesanal argentina, elaborada por encargo. Cada pedido se planifica con anticipación para cuidar el sabor, la presentación y la atención.</p>
+      <ul class="pillars">
+        <li><b>Elaboración por encargo</b><span>Cocinamos según las cantidades y la fecha que acordamos contigo.</span></li>
+        <li><b>Producción planificada</b><span>Trabajamos con anticipación para cuidar cada detalle.</span></li>
+        <li><b>Hecha para reunirse</b><span>Reuniones empresariales, cumpleaños, celebraciones y encuentros privados.</span></li>
+      </ul>
+    </div>
+    <div class="about-photos reveal" aria-hidden="true">
+      <img class="ph-a" src="public/images/alfajorcitos-maicena.jpg" width="500" height="505" alt="">
+      <img class="ph-b" src="public/images/focaccia-artesanal.jpg" width="500" height="506" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<section class="section sand" id="catalogo" aria-labelledby="cat-t">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow"><span class="line"></span>Nuestra carta<span class="line"></span></p>
-      <h2>Elige tus cantidades</h2>
-      <p class="sub">Agrega con los botones + y − y luego revisa tu pedido. Los precios son estimativos y se confirman por WhatsApp.</p>
+      <p class="kicker">Catálogo</p>
+      <h2 id="cat-t">Elige lo que quieres pedir</h2>
+      <p class="sub">Agrega cantidades y revisa tu pedido más abajo. Los valores se confirman al revisar tu solicitud.</p>
     </header>
 
-    <div class="tabs reveal" role="tablist" aria-label="Categorías">
-      <button class="tab active" role="tab" data-cat="all">Todo</button>
-      <button class="tab" role="tab" data-cat="empanadas">Empanadas</button>
-      <button class="tab" role="tab" data-cat="facturas">Facturas</button>
-    </div>
+    <div class="tabs reveal" id="tabs" role="group" aria-label="Filtrar catálogo"></div>
+    <div class="catalog" id="catalogList"></div>
 
-    <div id="empanadasBlock" class="cat-block">
-      <h3 class="cat-title reveal">Empanadas</h3>
-      <div class="grid" id="gridEmpanadas"></div>
-    </div>
-
-    <div id="facturasBlock" class="cat-block">
-      <div class="cat-banner reveal">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Facturas_en_plato_%28cropped%29.jpg?width=1400"
-             alt="Facturas argentinas variadas" loading="lazy" onerror="imgFail(this,'Facturas argentinas')">
-        <div class="cat-banner-txt">
-          <h3>Facturas argentinas</h3>
-          <p>La merienda de siempre: dulce de leche, crema pastelera y azúcar.</p>
-        </div>
-      </div>
-      <div class="rows" id="gridFacturas"></div>
-    </div>
-
-    <p class="note reveal">* Precios estimativos en pesos colombianos, tomados como referencia de empanadas argentinas artesanales en Colombia. Pueden variar según ciudad, temporada y cantidad.</p>
+    <noscript>
+      <p class="noscript">Para armar tu pedido en esta página necesitas activar JavaScript. También puedes escribirnos por WhatsApp: Bogotá <a href="https://wa.me/573022574270">+57 302 257 4270</a> · Medellín <a href="https://wa.me/5491127034558">+54 9 11 2703-4558</a>.</p>
+    </noscript>
   </div>
 </section>
 
-<!-- PEDIDO -->
-<section class="section" id="pedido">
+<!-- ============ TU PEDIDO ============ -->
+<section class="section" id="pedido" aria-labelledby="ped-t">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow"><span class="line"></span>Haz tu pedido<span class="line"></span></p>
-      <h2>Pide por cantidades</h2>
-      <p class="sub">Arma tu pedido, mira tu descuento por volumen y envíalo listo por WhatsApp.</p>
+      <p class="kicker">Tu solicitud</p>
+      <h2 id="ped-t">Mi pedido</h2>
+      <p class="sub">Revisa las cantidades, elige tu ciudad y una fecha. Tu solicitud queda <b>pendiente de confirmación</b> hasta que revisemos disponibilidad, logística y condiciones.</p>
     </header>
 
     <div class="order-grid">
-      <div class="panel reveal">
-        <h3>Atajos</h3>
-        <div class="presets">
-          <button type="button" class="preset" data-preset="docena"><b>Docena mixta</b><span>6 carne · 3 caprese · 3 vegetarianas</span></button>
-          <button type="button" class="preset" data-preset="media"><b>Media docena de carne</b><span>6 empanadas de carne</span></button>
-          <button type="button" class="preset" data-preset="merienda"><b>Merienda argentina</b><span>12 facturas surtidas</span></button>
-          <button type="button" class="preset" data-preset="oficina"><b>Pedido de oficina</b><span>36 empanadas surtidas</span></button>
+      <div class="panel reveal" aria-live="polite">
+        <div class="panel-head">
+          <h3>Resumen</h3>
+          <span class="status" id="orderStatus" data-s="borrador">Borrador</span>
         </div>
-
-        <h3 class="mt">Tu pedido</h3>
-        <div id="cartList" class="cart-list"></div>
-        <div id="cartEmpty" class="empty">Aún no has agregado productos. Usa los botones <b>+</b> de la carta o un atajo.</div>
-
-        <div class="tier">
-          <div class="tier-bar"><span id="tierFill"></span></div>
-          <p id="tierMsg">Descuento por volumen desde 24 unidades.</p>
-          <ul class="tier-list">
-            <li data-t="24"><b>24+</b> 5%</li>
-            <li data-t="50"><b>50+</b> 10%</li>
-            <li data-t="100"><b>100+</b> 15%</li>
-          </ul>
-        </div>
+        <div id="orderSummary"></div>
+        <div class="total-row"><span>Total de unidades</span><b id="sumTotal">0</b></div>
+        <button type="button" class="link-btn" id="clearCart">Vaciar pedido</button>
       </div>
 
-      <form class="panel form reveal" id="orderForm" autocomplete="on">
-        <h3>Tus datos</h3>
-        <label>Nombre
-          <input name="nombre" id="oNombre" required placeholder="Tu nombre" autocomplete="name">
-        </label>
-        <label>Ciudad
-          <select name="ciudad" id="oCiudad" required>
-            <option value="Bogotá">Bogotá</option>
-            <option value="Medellín">Medellín</option>
-          </select>
-        </label>
-        <div class="row2">
-          <label>Fecha deseada
-            <input type="date" name="fecha" id="oFecha">
-          </label>
-          <label>Hora aproximada
-            <input type="time" name="hora" id="oHora">
-          </label>
-        </div>
-        <label>Barrio / zona de entrega
-          <input name="zona" id="oZona" placeholder="Ej: Chapinero, El Poblado…">
-        </label>
-        <label>Notas (alergias, salsas, indicaciones)
-          <textarea name="notas" id="oNotas" rows="3" placeholder="Cuéntanos lo que necesitemos saber"></textarea>
+      <form class="panel form reveal" id="orderForm" novalidate>
+        <h3>Datos de la solicitud</h3>
+
+        <fieldset class="field">
+          <legend>Ciudad</legend>
+          <div class="radio-cards">
+            <label><input type="radio" name="city" value="bogota" checked><span><b>Bogotá</b><small>WhatsApp +57 302 257 4270</small></span></label>
+            <label><input type="radio" name="city" value="medellin"><span><b>Medellín</b><small>WhatsApp +54 9 11 2703-4558</small></span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">Nombre
+          <input id="oName" name="name" autocomplete="name" placeholder="Tu nombre" required>
         </label>
 
-        <div class="totals">
-          <div><span>Unidades</span><b id="tUnits">0</b></div>
-          <div><span>Subtotal</span><b id="tSub">$0</b></div>
-          <div class="disc"><span>Descuento <em id="tPct">0%</em></span><b id="tDisc">−$0</b></div>
-          <div class="grand"><span>Total estimado</span><b id="tTotal">$0</b></div>
-        </div>
-        <p class="tiny">El domicilio y el total final se confirman por WhatsApp.</p>
+        <label class="check">
+          <input type="checkbox" id="oEvent">
+          <span>Es un pedido para un evento o una reunión <small>Para eventos pedimos al menos 1 semana de anticipación.</small></span>
+        </label>
 
-        <button type="submit" class="btn btn-wa block" id="sendOrder"><svg class="ico"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</button>
-        <button type="button" class="link-btn" id="clearCart">Vaciar pedido</button>
+        <div class="field">
+          <span class="label-like" id="calLabel">Fecha deseada</span>
+          <div class="calendar" id="calendar" aria-labelledby="calLabel"></div>
+          <p class="cal-note" id="calNote"></p>
+          <p class="cal-picked" id="calPicked" aria-live="polite"></p>
+        </div>
+
+        <label class="field">Zona o barrio de entrega <small>(opcional)</small>
+          <input id="oZone" name="zone" placeholder="Ej: Chapinero, El Poblado…">
+        </label>
+
+        <label class="field">Notas <small>(alergias, indicaciones, horario preferido)</small>
+          <textarea id="oNotes" name="notes" rows="3" placeholder="Cuéntanos lo que necesitemos saber"></textarea>
+        </label>
+
+        <div class="errors" id="orderErrors" role="alert" hidden></div>
+
+        <button type="submit" class="btn btn-wa block" id="sendOrder">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>Enviar solicitud por WhatsApp</span>
+        </button>
+        <p class="tiny">Se abrirá WhatsApp con tu pedido ya escrito, dirigido a la ciudad elegida. Después de la confirmación te indicamos método de pago y entrega.</p>
+
+        <div class="sent" id="orderSent" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+          <div>
+            <b>Solicitud preparada en WhatsApp</b>
+            <p>Queda pendiente de confirmación. Si no se abrió WhatsApp, <a id="resendLink" href="#" target="_blank" rel="noopener">ábrelo aquí</a>.</p>
+          </div>
+        </div>
       </form>
     </div>
   </div>
 </section>
 
-<!-- EVENTOS -->
-<section class="events" id="eventos">
-  <img class="events-bg" src="https://images.unsplash.com/photo-1774971343509-d575ec6bd3af?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" onerror="this.style.display='none'">
-  <div class="events-shade"></div>
-  <div class="wrap events-grid">
-    <div class="events-copy reveal">
-      <p class="eyebrow light"><span class="line"></span>Eventos</p>
-      <h2>Hacemos pedidos para eventos</h2>
-      <p class="lead">Cumpleaños, reuniones de empresa, cocteles, matrimonios, ferias y celebraciones familiares. Cuéntanos qué vas a celebrar y te enviamos una propuesta.</p>
-      <ul class="checks">
-        <li>Empanadas surtidas y facturas para meriendas</li>
-        <li>Cantidades grandes con descuento por volumen</li>
-        <li>Entrega en Bogotá y Medellín</li>
-        <li>Cotización personalizada por WhatsApp</li>
+<!-- ============ EVENTOS ============ -->
+<section class="section sand" id="eventos" aria-labelledby="ev-t">
+  <div class="wrap events">
+    <div class="events-text reveal">
+      <p class="kicker">Eventos y pedidos por cantidad</p>
+      <h2 id="ev-t">Para reuniones, cumpleaños y celebraciones.</h2>
+      <p class="lead">Hacemos pedidos para eventos: reuniones empresariales, cumpleaños, celebraciones y encuentros privados. Si tu pedido es grande o personalizado, cuéntanos qué necesitas y te respondemos con una propuesta.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pedidos grandes: al menos 1 semana de anticipación.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Atención en Bogotá y Medellín.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Propuesta y condiciones confirmadas por WhatsApp.</li>
       </ul>
     </div>
 
-    <form class="calc reveal" id="eventForm">
-      <h3>Calculadora para tu evento</h3>
-      <label>Tipo de evento
-        <select id="eType">
-          <option value="4" data-label="Coctel / picada">Coctel / picada (4 empanadas p/p)</option>
-          <option value="6" data-label="Almuerzo o cena">Almuerzo o cena informal (6 empanadas p/p)</option>
-          <option value="3" data-label="Reunión de oficina">Reunión de oficina (3 empanadas p/p)</option>
-          <option value="2" data-label="Merienda">Merienda (2 empanadas + 2 facturas p/p)</option>
-        </select>
-      </label>
-      <label>Invitados: <b id="eGuestsVal">30</b>
-        <input type="range" id="eGuests" min="10" max="300" step="5" value="30">
+    <form class="panel form reveal" id="eventForm" novalidate>
+      <h3>Consulta para un evento</h3>
+      <label class="field">Nombre
+        <input id="eName" autocomplete="name" placeholder="Tu nombre" required>
       </label>
       <div class="row2">
-        <label>Ciudad
-          <select id="eCity"><option>Bogotá</option><option>Medellín</option></select>
+        <label class="field">Ciudad
+          <select id="eCity"></select>
         </label>
-        <label>Fecha del evento
+        <label class="field">Tipo de ocasión
+          <select id="eType"></select>
+        </label>
+      </div>
+      <div class="row2">
+        <label class="field">Fecha del evento
           <input type="date" id="eDate">
         </label>
+        <label class="field">Personas (aprox.)
+          <input type="number" id="eGuests" inputmode="numeric" min="1" max="2000" placeholder="Ej: 40">
+        </label>
       </div>
-      <label>Tu nombre
-        <input id="eName" placeholder="Nombre" autocomplete="name">
+      <fieldset class="field">
+        <legend>Productos de interés</legend>
+        <div class="chips" id="eInterest"></div>
+      </fieldset>
+      <label class="field">Detalles
+        <textarea id="eNotes" rows="3" placeholder="Cantidades, horario, lugar, ideas…"></textarea>
       </label>
-
-      <div class="calc-out">
-        <div><span>Empanadas sugeridas</span><b id="eEmp">0</b></div>
-        <div><span>Facturas sugeridas</span><b id="eFac">0</b></div>
-        <div class="grand"><span>Presupuesto estimado</span><b id="eTotal">$0</b></div>
-      </div>
-      <p class="tiny">Estimación con mezcla 40% carne · 30% caprese · 30% vegetarianas y descuento por volumen. La propuesta final puede variar.</p>
-      <button class="btn btn-wa block" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Cotizar este evento por WhatsApp</button>
+      <div class="errors" id="eventErrors" role="alert" hidden></div>
+      <button type="submit" class="btn btn-wa block">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>Enviar consulta por WhatsApp</span>
+      </button>
+      <p class="tiny">Es una consulta: no confirma fecha ni valor hasta que revisemos tu propuesta.</p>
     </form>
   </div>
 </section>
 
-<!-- COBERTURA -->
-<section class="section" id="cobertura">
+<!-- ============ CÓMO PEDIR ============ -->
+<section class="section" id="como-pedir" aria-labelledby="como-t">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow"><span class="line"></span>Cobertura<span class="line"></span></p>
-      <h2>Llegamos a Bogotá y Medellín</h2>
-      <p class="sub">Selecciona tu ciudad y escríbenos para confirmar tu zona.</p>
+      <p class="kicker">Cómo hacer un pedido</p>
+      <h2 id="como-t">Simple y con anticipación</h2>
     </header>
-
-    <div class="cities reveal">
-      <button type="button" class="city active" data-city="Bogotá"><b>Bogotá</b><small>Hogares, oficinas y eventos</small></button>
-      <button type="button" class="city" data-city="Medellín"><b>Medellín</b><small>Hogares, oficinas y eventos</small></button>
-    </div>
-
-    <div class="city-card reveal" id="cityCard">
-      <div>
-        <h3 id="cityName">Bogotá</h3>
-        <p id="cityText">Atendemos pedidos por cantidades y eventos en Bogotá.</p>
-      </div>
-      <a id="cityWa" class="btn btn-wa" target="_blank" rel="noopener" href="#"><svg class="ico"><use href="#i-wa"/></svg>Consultar mi zona</a>
-    </div>
-  </div>
-</section>
-
-<!-- PASOS -->
-<section class="section soft">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2>Así de fácil</h2></header>
     <ol class="steps">
-      <li class="reveal"><span>1</span><h4>Elige</h4><p>Escoge tus empanadas y facturas en la carta.</p></li>
-      <li class="reveal"><span>2</span><h4>Arma</h4><p>Revisa cantidades y el descuento por volumen.</p></li>
-      <li class="reveal"><span>3</span><h4>Envía</h4><p>Mándanos el pedido por WhatsApp.</p></li>
-      <li class="reveal"><span>4</span><h4>Disfruta</h4><p>Confirmamos fecha, valor y entrega.</p></li>
+      <li class="reveal"><span class="n">1</span><h3>Elige tus productos</h3><p>Explora el catálogo y agrega las cantidades que quieras.</p></li>
+      <li class="reveal"><span class="n">2</span><h3>Respeta los mínimos</h3><p>Empanadas, alfajorcitos, facturas y cookies: mínimo 6 unidades. No se aceptan unidades sueltas por debajo del mínimo.</p></li>
+      <li class="reveal"><span class="n">3</span><h3>Ciudad y fecha</h3><p>Elige Bogotá o Medellín. Pedidos pequeños, con al menos 3 días de anticipación; pedidos grandes, 1 semana.</p></li>
+      <li class="reveal"><span class="n">4</span><h3>Envía tu solicitud</h3><p>Queda pendiente de confirmación hasta revisar disponibilidad, logística y condiciones.</p></li>
+      <li class="reveal"><span class="n">5</span><h3>Confirmamos contigo</h3><p>Te indicamos el método de pago y coordinamos la entrega.</p></li>
     </ol>
+    <p class="note reveal">Choripán, focaccia, sándwiches de focaccia y raspaditas mendocinas: el pedido mínimo y el formato de venta se confirman por WhatsApp.</p>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="wrap narrow">
+<!-- ============ COBERTURA Y CONTACTO ============ -->
+<section class="section sand" id="contacto" aria-labelledby="con-t">
+  <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow"><span class="line"></span>Preguntas frecuentes<span class="line"></span></p>
-      <h2>Antes de pedir</h2>
+      <p class="kicker">Cobertura y contacto · Colombia</p>
+      <h2 id="con-t">Escríbenos según tu ciudad</h2>
+      <p class="sub">Trabajamos con pedidos programados en Bogotá y Medellín. Las zonas de entrega, el costo de envío y los horarios se confirman por WhatsApp.</p>
     </header>
-    <div class="faq reveal">
-      <details open><summary>¿Hacen pedidos para eventos?</summary><p>Sí. Hacemos pedidos para cumpleaños, reuniones de empresa, cocteles y celebraciones. Usa la calculadora de eventos o escríbenos por WhatsApp.</p></details>
-      <details><summary>¿En qué ciudades tienen alcance?</summary><p>Tenemos alcance en Bogotá y Medellín. Confirma tu barrio por WhatsApp.</p></details>
-      <details><summary>¿Hay opciones vegetarianas?</summary><p>Sí: empanadas caprese (tomate, mozzarella y albahaca) y empanadas vegetarianas de verdura.</p></details>
-      <details><summary>¿Los precios son definitivos?</summary><p>Son precios estimativos de esta maqueta. El valor final, el domicilio y la disponibilidad se confirman por WhatsApp.</p></details>
-      <details><summary>¿Con cuánta anticipación debo pedir?</summary><p>Para cantidades grandes o eventos, entre más pronto nos escribas, mejor. Te confirmamos disponibilidad por WhatsApp.</p></details>
+    <div class="city-cards">
+      <article class="city-card reveal" data-city-card="bogota">
+        <p class="kicker">Colombia</p>
+        <h3>Bogotá</h3>
+        <p>Pedidos programados, eventos y pedidos por cantidad.</p>
+        <a class="btn btn-navy" data-wa-city="bogota" href="https://wa.me/573022574270" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>+57 302 257 4270</span></a>
+      </article>
+      <article class="city-card reveal" data-city-card="medellin">
+        <p class="kicker">Colombia</p>
+        <h3>Medellín</h3>
+        <p>Pedidos programados, eventos y pedidos por cantidad.</p>
+        <a class="btn btn-navy" data-wa-city="medellin" href="https://wa.me/5491127034558" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>+54 9 11 2703-4558</span></a>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- CONTACTO -->
-<section class="contact" id="contacto">
-  <div class="wrap contact-grid">
-    <div class="reveal">
-      <p class="eyebrow light"><span class="line"></span>Contacto</p>
-      <h2>Cuéntanos lo que necesitas</h2>
-      <p class="lead">Escríbenos y te respondemos por WhatsApp.</p>
-      <a class="phone" href="https://wa.me/573022574270" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>+57 302 257 4270</a>
-      <p class="muted-l">Bogotá · Medellín</p>
-    </div>
-    <form class="panel form reveal" id="contactForm">
-      <label>Nombre
-        <input id="cName" required placeholder="Tu nombre" autocomplete="name">
-      </label>
-      <label>Ciudad
-        <select id="cCity"><option>Bogotá</option><option>Medellín</option></select>
-      </label>
-      <label>¿En qué podemos ayudarte?
-        <textarea id="cMsg" rows="4" placeholder="Ej: Quiero cotizar 60 empanadas para una reunión el viernes."></textarea>
-      </label>
-      <button class="btn btn-wa block" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
-    </form>
-  </div>
-</section>
 </main>
 
+<!-- ============ PIE ============ -->
 <footer class="footer">
-  <div class="wrap foot-in">
+  <div class="wrap foot-grid">
     <div class="foot-brand">
-      <b>La Criolla</b>
-      <span>Cocina Argentina</span>
+      <div class="logo-crop foot-logo">
+        <img src="public/images/logo-la-criolla-640.webp" width="640" height="360" alt="La Criolla · Cocina Argentina">
+      </div>
     </div>
-    <nav class="foot-links" aria-label="Pie de página">
-      <a href="#carta">Carta</a>
-      <a href="#pedido">Haz tu pedido</a>
+    <nav class="foot-nav" aria-label="Pie de página">
+      <a href="#cocina">Nuestra cocina</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#pedido">Mi pedido</a>
       <a href="#eventos">Eventos</a>
-      <a href="#cobertura">Cobertura</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#como-pedir">Cómo pedir</a>
     </nav>
     <div class="foot-contact">
-      <a href="https://wa.me/573022574270" target="_blank" rel="noopener">WhatsApp +57 302 257 4270</a>
-      <span>Bogotá · Medellín</span>
+      <p class="kicker-l">WhatsApp</p>
+      <a data-wa-city="bogota" href="https://wa.me/573022574270" target="_blank" rel="noopener">Bogotá · +57 302 257 4270</a>
+      <a data-wa-city="medellin" href="https://wa.me/5491127034558" target="_blank" rel="noopener">Medellín · +54 9 11 2703-4558</a>
     </div>
-    <p class="credits">
-      Maqueta con fotos de referencia: Unsplash (Ana Beatriz, Anastasiia Mitiushova, Markus Winkler y otros) y Wikimedia Commons
-      (<a href="https://commons.wikimedia.org/wiki/File:Facturas_en_plato_(cropped).jpg" target="_blank" rel="noopener">Facturas</a>).
-      Serán reemplazadas por fotos propias de La Criolla.
-    </p>
   </div>
+  <div class="wrap foot-base"><span>© 2026 La Criolla · Cocina Argentina</span><span>Pedidos programados · Bogotá y Medellín</span></div>
 </footer>
 
-<!-- Botón de WhatsApp: siempre visible -->
-<a class="wa-float" id="waFloat" href="https://wa.me/573022574270?text=Hola%20La%20Criolla%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+<!-- Barra de pedido (móvil) -->
+<a href="#pedido" class="mini-cart" id="miniCart" hidden>
+  <span><b id="miniUnits">0</b> unidades en tu pedido</span>
+  <span class="go">Ver pedido <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
 </a>
 
-<!-- Resumen flotante del pedido -->
-<a href="#pedido" class="mini-cart" id="miniCart" hidden>
-  <span><b id="miniUnits">0</b> unidades</span><span class="sep">·</span><b id="miniTotal">$0</b>
-</a>
+<!-- WhatsApp flotante: dos números según la ciudad -->
+<div class="wa" id="wa">
+  <div class="wa-pop" id="waPop" hidden>
+    <p class="wa-title">¿Desde dónde nos escribes?</p>
+    <a data-wa-city="bogota" href="https://wa.me/573022574270" target="_blank" rel="noopener"><span><b>Bogotá</b><small>+57 302 257 4270</small></span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a data-wa-city="medellin" href="https://wa.me/5491127034558" target="_blank" rel="noopener"><span><b>Medellín</b><small>+54 9 11 2703-4558</small></span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </div>
+  <button type="button" class="wa-btn" id="waBtn" aria-expanded="false" aria-controls="waPop" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+  </button>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
 
-<script>
-/* Si una foto externa no carga, se muestra un diseño de respaldo con la marca */
-function imgFail(el, label){
-  el.onerror = null;
-  var rays = '';
-  for (var i = 0; i < 16; i++) { var a = i * Math.PI / 8;
-    rays += "<line x1='"+(400+95*Math.cos(a))+"' y1='"+(270+95*Math.sin(a))+"' x2='"+(400+135*Math.cos(a))+"' y2='"+(270+135*Math.sin(a))+"'/>"; }
-  var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='#F7E7C3'/><circle cx='400' cy='270' r='70' fill='#E8A93A'/><g stroke='#E8A93A' stroke-width='10' stroke-linecap='round'>"+rays+"</g><text x='400' y='470' text-anchor='middle' font-family='Georgia,serif' font-size='44' font-weight='700' fill='#7A1020'>"+label+"</text><text x='400' y='515' text-anchor='middle' font-family='Georgia,serif' font-size='22' letter-spacing='6' fill='#12305C'>LA CRIOLLA</text></svg>";
-  el.src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-</script>
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

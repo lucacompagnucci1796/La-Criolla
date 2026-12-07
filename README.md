@@ -1,26 +1,26 @@
-# La Criolla · Cocina Argentina
+# La Criolla · Cocina Argentina (sitio web)
 
-Maqueta del sitio web de **La Criolla** (empanadas y facturas argentinas, Bogotá y Medellín).
-Sitio estático (HTML + CSS + JS, sin instalar nada), listo para GitHub Pages y pensado primero para celular.
+Sitio estático (HTML + CSS + JS), sin instalar nada. Pensado primero para celular.
 
-## Publicar en GitHub Pages
+## Cómo publicarlo / actualizarlo en GitHub Pages
+No necesitas crear un repositorio nuevo: usa el mismo que ya tienes.
+1. Entra a tu repositorio → **Add file → Upload files**.
+2. Arrastra el **contenido** de esta carpeta: `index.html`, `styles.css`, `script.js`, `config.js`, `README.md` y la carpeta `public` (con `images` dentro).
+3. Escribe un mensaje (por ejemplo "Nuevo diseño") y pulsa **Commit changes**.
+4. Borra la carpeta antigua `img/` (ya no se usa): ábrela → ⋯ → Delete directory.
+5. Espera 1–2 minutos y recarga tu enlace de GitHub Pages. Se actualiza solo.
 
-1. Crea un repositorio público (por ejemplo `la-criolla`).
-2. Sube a la raíz: `index.html`, `styles.css`, `script.js`, `README.md` y la carpeta `img/` (con `logo.jpg`).
-3. Settings → Pages → Branch `main` / carpeta `/ (root)` → Save.
-4. En 1 o 2 minutos queda en `https://TU-USUARIO.github.io/la-criolla/`.
+## Qué se edita (todo en `config.js`)
+- Números de WhatsApp de Bogotá y Medellín.
+- Productos, mínimos por categoría y precios (`price: null` = "valor por confirmar"; escribe un número en COP y se mostrará).
+- Plazos (3 días pedidos pequeños / 7 días grandes), fechas bloqueadas y capacidad por fecha.
+- `largeOrderUnits`: cantidad desde la cual un pedido es "grande" (hoy sin definir).
+
+## Pendiente de definir (no se inventó)
+Precios · pedido mínimo de focaccia, sándwiches y raspaditas · desde cuántas unidades es un pedido grande · capacidad diaria · zonas, costos y horarios de entrega · métodos de pago.
 
 ## Fotos
+Son referencias provisionales (se ven suaves en pantallas grandes). Reemplázalas por tus fotos en `public/images/` usando el mismo nombre de archivo.
 
-Esta maqueta carga fotos de referencia desde internet (Unsplash y Wikimedia Commons), con créditos en el pie de página.
-Cuando publiques la web definitiva, reemplázalas por tus fotos: guárdalas en `img/` y cambia la ruta en
-`index.html` (portada, mosaico, eventos) y en `PRODUCTS` de `script.js` (cartas de producto).
-
-## Qué se edita y dónde (script.js, al inicio)
-
-- `CONFIG.whatsapp`: número de WhatsApp (hoy `573022574270`).
-- `CONFIG.discounts`: descuentos por volumen (24+, 50+, 100+ unidades).
-- `PRODUCTS`: nombre, descripción, precio (COP) y foto de cada producto.
-- `PRESETS`: atajos del pedido (docena mixta, merienda, etc.).
-
-Los precios son **estimativos** y deben validarse antes de publicar.
+## Límite importante
+GitHub Pages es un sitio sin servidor: las reglas (mínimo de 6, plazos) se validan en el navegador y cada pedido se confirma por WhatsApp. No hay validación en servidor.

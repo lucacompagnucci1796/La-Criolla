@@ -1,353 +1,518 @@
-/* La Criolla · lógica del sitio
-   Todo lo editable (precios, WhatsApp, descuentos, fotos) está en esta sección. */
-const CONFIG = {
-  whatsapp: "573022574270",           // +57 302 257 4270
-  discounts: [                         // descuento por volumen (unidades totales)
-    { min: 100, pct: 15 },
-    { min: 50,  pct: 10 },
-    { min: 24,  pct: 5  }
-  ]
-};
+/* =====================================================================
+   LA CRIOLLA · Lógica del sitio (sin dependencias)
+   Todo lo editable (productos, mínimos, plazos, números) está en config.js
+   ===================================================================== */
+(function () {
+  'use strict';
+  var CFG = window.LC_CONFIG;
+  if (!CFG) { return; }
+  document.documentElement.classList.add('js');
 
-/* Precios estimativos en COP. Cámbialos aquí y toda la web se actualiza.
-   Fotos: Wikimedia Commons (carne) y archivos locales en /img (caprese, vegetarianas). */
-const PRODUCTS = [
-  { id: "carne", cat: "empanadas", name: "Empanada de carne", tag: "Clásica",
-    desc: "Carne cortada a cuchillo con cebolla, huevo, aceituna y comino. La criolla de siempre.",
-    price: 7500,
-    img: "https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&fit=crop&w=900&q=80" },
-  { id: "caprese", cat: "empanadas", name: "Empanada caprese", tag: "Vegetariana", green: true,
-    desc: "Tomate, mozzarella y albahaca fresca. Cremosa, aromática y 100% vegetariana.",
-    price: 7500,
-    img: "https://images.unsplash.com/photo-1751022910690-b7702d897e15?auto=format&fit=crop&w=900&q=80" },
-  { id: "verdura", cat: "empanadas", name: "Empanada vegetariana", tag: "Vegetariana", green: true,
-    desc: "Verdura salteada con espinaca, cebolla y queso. Ligera y llena de sabor.",
-    price: 7000,
-    img: "https://images.unsplash.com/photo-1767065625953-e45e73416f37?auto=format&fit=crop&w=900&q=80" },
-
-  { id: "canoncito", cat: "facturas", name: "Cañoncito de dulce de leche",
-    desc: "Cono de hojaldre crocante relleno de dulce de leche.", price: 5500 },
-  { id: "bola", cat: "facturas", name: "Bola de fraile",
-    desc: "Bollo frito cubierto de azúcar y relleno de dulce de leche o crema pastelera.", price: 5500 },
-  { id: "vigilante", cat: "facturas", name: "Vigilante",
-    desc: "Palito de hojaldre glaseado, ideal con café o mate.", price: 4500 },
-  { id: "sacramento", cat: "facturas", name: "Sacramento",
-    desc: "Hojaldre en espiral con dulce de membrillo.", price: 4500 },
-  { id: "tortita", cat: "facturas", name: "Tortita negra",
-    desc: "Clásica tortita con azúcar negra caramelizada.", price: 4000 }
-];
-
-const PRESETS = {
-  docena:   { carne: 6, caprese: 3, verdura: 3 },
-  media:    { carne: 6 },
-  merienda: { canoncito: 3, bola: 3, vigilante: 2, sacramento: 2, tortita: 2 },
-  oficina:  { carne: 14, caprese: 11, verdura: 11 }
-};
-
-/* ---------- utilidades ---------- */
-const $  = (s, c = document) => c.querySelector(s);
-const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-const fmt = n => new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
-const byId = id => PRODUCTS.find(p => p.id === id);
-const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-const discountFor = units => (CONFIG.discounts.find(d => units >= d.min) || { pct: 0 }).pct;
-
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem("laCriollaCart")) || {}; } catch (e) { cart = {}; }
-const save = () => { try { localStorage.setItem("laCriollaCart", JSON.stringify(cart)); } catch (e) {} };
-
-let toastTimer;
-function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
-}
-
-/* ---------- carta ---------- */
-function stepperHTML(id) {
-  return `<div class="stepper" data-id="${id}">
-    <button type="button" data-act="minus" aria-label="Quitar uno">−</button>
-    <output aria-live="polite">${cart[id] || 0}</output>
-    <button type="button" data-act="plus" aria-label="Agregar uno">+</button>
-  </div>`;
-}
-
-function renderMenu() {
-  $("#gridEmpanadas").innerHTML = PRODUCTS.filter(p => p.cat === "empanadas").map(p => `
-    <article class="card reveal">
-      <div class="card-img">
-        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="imgFail(this,'${p.name}')">
-        <span class="tag ${p.green ? "green" : ""}">${p.tag}</span>
-      </div>
-      <div class="card-body">
-        <h4>${p.name}</h4>
-        <p>${p.desc}</p>
-        <div class="card-foot">
-          <div class="price">${fmt(p.price)}<small>por unidad · docena ${fmt(p.price * 12)}</small></div>
-          ${stepperHTML(p.id)}
-        </div>
-      </div>
-    </article>`).join("");
-
-  $("#gridFacturas").innerHTML = PRODUCTS.filter(p => p.cat === "facturas").map(p => `
-    <div class="row reveal">
-      <div><h4>${p.name}</h4><p>${p.desc}</p></div>
-      <div class="price">${fmt(p.price)}<small>por unidad</small></div>
-      ${stepperHTML(p.id)}
-    </div>`).join("");
-
-  $$(".reveal").forEach(el => observer.observe(el));
-}
-
-/* ---------- carrito ---------- */
-function totals() {
-  let units = 0, sub = 0;
-  for (const [id, q] of Object.entries(cart)) {
-    const p = byId(id);
-    if (!p || !q) continue;
-    units += q; sub += q * p.price;
+  /* ---------- Helpers ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
-  const pct = discountFor(units);
-  const disc = Math.round(sub * pct / 100);
-  return { units, sub, pct, disc, total: sub - disc };
-}
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; }
+  function parseISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var STORE = 'laCriollaPedido.v2';
+  var fmtLong = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  var fmtMonth = new Intl.DateTimeFormat('es-CO', { month: 'long', year: 'numeric' });
 
-function setQty(id, q) {
-  q = Math.max(0, Math.min(999, q));
-  if (q === 0) delete cart[id]; else cart[id] = q;
-  save(); renderCart();
-}
+  var cats = CFG.categories;
+  var prods = CFG.products.filter(function (p) { return p.available !== false; });
+  function catById(id) { return cats.filter(function (c) { return c.id === id; })[0]; }
+  function prodById(id) { return prods.filter(function (p) { return p.id === id; })[0]; }
 
-function renderCart() {
-  const t = totals();
+  /* ---------- Estado ---------- */
+  var state = { cart: {}, city: CFG.defaultCity, isEvent: false, date: '', status: 'borrador', group: 'all' };
+  var calView = null; // primer día del mes visible
 
-  // steppers de la carta
-  $$(".stepper[data-id]").forEach(s => { $("output", s).textContent = cart[s.dataset.id] || 0; });
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ cart: state.cart, city: state.city, isEvent: state.isEvent, date: state.date }));
+    } catch (e) { /* sin almacenamiento: la página funciona igual */ }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.cart) {
+        Object.keys(d.cart).forEach(function (id) {
+          var n = parseInt(d.cart[id], 10);
+          if (prodById(id) && n > 0) state.cart[id] = n;
+        });
+      }
+      if (d && CFG.cities[d.city]) state.city = d.city;
+      state.isEvent = !!(d && d.isEvent);
+      state.date = (d && typeof d.date === 'string') ? d.date : '';
+    } catch (e) { /* ignorar */ }
+  }
 
-  // lista del pedido
-  const items = Object.entries(cart).filter(([, q]) => q > 0);
-  $("#cartEmpty").style.display = items.length ? "none" : "block";
-  $("#cartList").innerHTML = items.map(([id, q]) => {
-    const p = byId(id);
-    return `<div class="cart-item">
-      <div><b>${p.name}</b><small>${fmt(p.price)} c/u</small></div>
-      ${stepperHTML(id)}
-      <div class="line-total">${fmt(p.price * q)}</div>
-    </div>`;
-  }).join("");
-
-  // totales
-  $("#tUnits").textContent = t.units;
-  $("#tSub").textContent = fmt(t.sub);
-  $("#tPct").textContent = t.pct + "%";
-  $("#tDisc").textContent = "−" + fmt(t.disc);
-  $("#tTotal").textContent = fmt(t.total);
-
-  // barra de descuento
-  const tiers = [...CONFIG.discounts].sort((a, b) => a.min - b.min);
-  const next = tiers.find(d => t.units < d.min);
-  const top = tiers[tiers.length - 1].min;
-  $("#tierFill").style.width = Math.min(100, t.units / top * 100) + "%";
-  $("#tierMsg").textContent = next
-    ? `Agrega ${next.min - t.units} unidad${next.min - t.units === 1 ? "" : "es"} más y obtén ${next.pct}% de descuento.`
-    : `¡Tienes el máximo descuento del ${t.pct}%!`;
-  $$(".tier-list li").forEach(li => li.classList.toggle("on", t.units >= +li.dataset.t));
-
-  // mini carrito flotante
-  const mc = $("#miniCart");
-  mc.hidden = t.units === 0;
-  $("#miniUnits").textContent = t.units;
-  $("#miniTotal").textContent = fmt(t.total);
-}
-
-document.addEventListener("click", e => {
-  const btn = e.target.closest(".stepper button");
-  if (!btn) return;
-  const id = btn.closest(".stepper").dataset.id;
-  const q = (cart[id] || 0) + (btn.dataset.act === "plus" ? 1 : -1);
-  setQty(id, q);
-  if (btn.dataset.act === "plus") toast(`+1 ${byId(id).name}`);
-});
-
-$$(".preset").forEach(b => b.addEventListener("click", () => {
-  const preset = PRESETS[b.dataset.preset];
-  for (const [id, q] of Object.entries(preset)) cart[id] = (cart[id] || 0) + q;
-  save(); renderCart();
-  toast("Atajo agregado a tu pedido");
-}));
-
-$("#clearCart").addEventListener("click", () => { cart = {}; save(); renderCart(); });
-
-/* ---------- enviar pedido por WhatsApp ---------- */
-$("#orderForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const t = totals();
-  if (!t.units) { toast("Agrega al menos un producto"); $("#carta").scrollIntoView(); return; }
-
-  const lines = Object.entries(cart).filter(([, q]) => q > 0).map(([id, q]) => {
-    const p = byId(id);
-    return `• ${q} × ${p.name} — ${fmt(p.price * q)}`;
-  });
-  const fecha = $("#oFecha").value, hora = $("#oHora").value;
-  const msg = [
-    "¡Hola La Criolla! Quiero hacer este pedido:",
-    "",
-    ...lines,
-    "",
-    `Unidades: ${t.units}`,
-    `Subtotal: ${fmt(t.sub)}`,
-    t.pct ? `Descuento ${t.pct}%: −${fmt(t.disc)}` : null,
-    `Total estimado: ${fmt(t.total)}`,
-    "",
-    `Nombre: ${$("#oNombre").value}`,
-    `Ciudad: ${$("#oCiudad").value}`,
-    $("#oZona").value ? `Zona: ${$("#oZona").value}` : null,
-    fecha ? `Fecha deseada: ${fecha}${hora ? " · " + hora : ""}` : null,
-    $("#oNotas").value ? `Notas: ${$("#oNotas").value}` : null
-  ].filter(l => l !== null).join("\n");
-
-  window.open(waLink(msg), "_blank", "noopener");
-});
-
-/* ---------- eventos ---------- */
-function eventCalc() {
-  const guests = +$("#eGuests").value;
-  const sel = $("#eType");
-  const perPerson = +sel.value;
-  const isMerienda = sel.selectedOptions[0].dataset.label === "Merienda";
-  const emp = guests * perPerson;
-  const fac = isMerienda ? guests * 2 : 0;
-  const avgEmp = 0.4 * byId("carne").price + 0.3 * byId("caprese").price + 0.3 * byId("verdura").price;
-  const facs = PRODUCTS.filter(p => p.cat === "facturas");
-  const avgFac = facs.reduce((s, p) => s + p.price, 0) / facs.length;
-  const units = emp + fac;
-  const sub = emp * avgEmp + fac * avgFac;
-  const total = Math.round(sub * (1 - discountFor(units) / 100) / 1000) * 1000;
-  $("#eGuestsVal").textContent = guests;
-  $("#eEmp").textContent = emp;
-  $("#eFac").textContent = fac;
-  $("#eTotal").textContent = fmt(total);
-  return { guests, emp, fac, total, label: sel.selectedOptions[0].dataset.label };
-}
-["eGuests", "eType"].forEach(id => $("#" + id).addEventListener("input", eventCalc));
-
-$("#eventForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const c = eventCalc();
-  const date = $("#eDate").value;
-  const msg = [
-    "¡Hola La Criolla! Quiero cotizar un evento:",
-    "",
-    `Tipo: ${c.label}`,
-    `Invitados: ${c.guests}`,
-    `Ciudad: ${$("#eCity").value}`,
-    date ? `Fecha: ${date}` : null,
-    `Empanadas sugeridas: ${c.emp}`,
-    c.fac ? `Facturas sugeridas: ${c.fac}` : null,
-    `Presupuesto estimado: ${fmt(c.total)}`,
-    $("#eName").value ? `Nombre: ${$("#eName").value}` : null
-  ].filter(l => l !== null).join("\n");
-  window.open(waLink(msg), "_blank", "noopener");
-});
-
-/* ---------- cobertura ---------- */
-const CITY_TEXT = {
-  "Bogotá":   "Atendemos pedidos por cantidades y eventos en Bogotá. Escríbenos tu barrio y fecha para confirmar disponibilidad y valor del domicilio.",
-  "Medellín": "Atendemos pedidos por cantidades y eventos en Medellín. Escríbenos tu barrio y fecha para confirmar disponibilidad y valor del domicilio."
-};
-function setCity(city) {
-  $$(".city").forEach(c => c.classList.toggle("active", c.dataset.city === city));
-  $("#cityName").textContent = city;
-  $("#cityText").textContent = CITY_TEXT[city];
-  $("#cityWa").href = waLink(`Hola La Criolla, quiero consultar si llegan a mi zona en ${city}.`);
-  const sel = $("#oCiudad"); if (sel) sel.value = city;
-  const es = $("#eCity"); if (es) es.value = city;
-}
-$$(".city").forEach(c => c.addEventListener("click", () => setCity(c.dataset.city)));
-
-/* ---------- tabs ---------- */
-function setTab(cat) {
-  $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
-  $("#empanadasBlock").classList.toggle("hidden", cat === "facturas");
-  $("#facturasBlock").classList.toggle("hidden", cat === "empanadas");
-}
-$$(".tab").forEach(tab => tab.addEventListener("click", () => setTab(tab.dataset.cat)));
-$$(".tile[data-go]").forEach(t => t.addEventListener("click", () => setTab(t.dataset.go)));
-
-/* ---------- contacto ---------- */
-$("#contactForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const msg = [
-    "¡Hola La Criolla!",
-    $("#cMsg").value || "Quisiera más información.",
-    "",
-    `Nombre: ${$("#cName").value}`,
-    `Ciudad: ${$("#cCity").value}`
-  ].join("\n");
-  window.open(waLink(msg), "_blank", "noopener");
-});
-
-/* ---------- navegación ---------- */
-const burger = $("#burger"), drawer = $("#drawer");
-function closeDrawer() {
-  drawer.classList.remove("open");
-  drawer.setAttribute("aria-hidden", "true");
-  burger.setAttribute("aria-expanded", "false");
-  document.body.style.overflow = "";
-}
-burger.addEventListener("click", () => {
-  const open = !drawer.classList.contains("open");
-  drawer.classList.toggle("open", open);
-  drawer.setAttribute("aria-hidden", String(!open));
-  burger.setAttribute("aria-expanded", String(open));
-  document.body.style.overflow = open ? "hidden" : "";
-});
-$$("#drawer a").forEach(a => a.addEventListener("click", closeDrawer));
-window.addEventListener("resize", () => { if (innerWidth >= 980) closeDrawer(); });
-window.addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 10), { passive: true });
-
-const sections = $$("main section[id]");
-const navObs = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      $$(".menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+  /* ---------- Cantidades ---------- */
+  function catUnits(catId) {
+    return prods.reduce(function (s, p) { return s + (p.category === catId ? (state.cart[p.id] || 0) : 0); }, 0);
+  }
+  function totalUnits() {
+    return Object.keys(state.cart).reduce(function (s, k) { return s + state.cart[k]; }, 0);
+  }
+  // Primer "+" en una categoría vacía = salta al mínimo; después de a 1.
+  // "−" cuando el producto tiene justo el mínimo y está solo: vacía a 0.
+  function change(id, dir) {
+    var p = prodById(id); if (!p) return;
+    var c = catById(p.category);
+    var cur = state.cart[id] || 0;
+    var total = catUnits(c.id);
+    var min = c.min || 0;
+    var next = cur;
+    if (dir > 0) {
+      next = (total === 0 && min > 0) ? min : cur + 1;
+    } else {
+      if (min > 0 && total === min && cur === min) next = 0;
+      else next = Math.max(0, cur - 1);
     }
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-sections.forEach(s => navObs.observe(s));
-
-/* ---------- el botón de WhatsApp siempre debe estar visible ---------- */
-function ensureWhatsApp() {
-  let wa = document.getElementById("waFloat");
-  if (!wa) {
-    wa = document.createElement("a");
-    wa.id = "waFloat";
-    wa.className = "wa-float";
-    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola La Criolla, quiero hacer un pedido")}`;
-    wa.target = "_blank"; wa.rel = "noopener";
-    wa.setAttribute("aria-label", "Escribir por WhatsApp");
-    wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
+    if (next <= 0) delete state.cart[id]; else state.cart[id] = Math.min(next, 999);
+    state.status = 'borrador';
+    $('#orderSent').hidden = true;
+    save();
+    renderAll(id);
   }
-  if (!document.body.contains(wa)) document.body.appendChild(wa);
-  wa.style.removeProperty("display");
-  wa.hidden = false;
-}
-["load", "resize", "orientationchange", "pageshow", "visibilitychange"].forEach(ev => window.addEventListener(ev, ensureWhatsApp));
-setInterval(ensureWhatsApp, 5000);
 
-/* ---------- reveal al hacer scroll ---------- */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); observer.unobserve(en.target); } });
-}, { threshold: .12 });
+  /* ---------- Plazos ---------- */
+  function isLarge() {
+    var big = CFG.rules.largeOrderUnits;
+    return state.isEvent || (big && totalUnits() >= big);
+  }
+  function leadDays() { return isLarge() ? CFG.rules.leadDaysLarge : CFG.rules.leadDaysSmall; }
 
-/* ---------- inicio ---------- */
-const today = new Date().toISOString().split("T")[0];
-["oFecha", "eDate"].forEach(id => { const el = $("#" + id); if (el) el.min = today; });
+  /* ---------- Catálogo ---------- */
+  function money(n) { return '$' + Number(n).toLocaleString('es-CO') + ' COP'; }
 
-renderMenu();
-renderCart();
-eventCalc();
-setCity("Bogotá");
-$$(".reveal").forEach(el => observer.observe(el));
+  function renderTabs() {
+    var el = $('#tabs');
+    el.innerHTML = CFG.groups.map(function (g) {
+      return '<button type="button" class="tab" data-group="' + esc(g.id) + '" aria-pressed="' + (state.group === g.id) + '">' + esc(g.label) + '</button>';
+    }).join('');
+  }
+
+  function itemHTML(p) {
+    var n = state.cart[p.id] || 0;
+    return '<li class="item">' +
+      '<span class="item-name">' + esc(p.name) + '</span>' +
+      (p.description ? '<span class="item-desc">' + esc(p.description) + '</span>' : '') +
+      '<span class="item-price">' + (p.price != null ? money(p.price) : 'Valor por confirmar') + '</span>' +
+      '<div class="stepper" role="group" aria-label="Cantidad de ' + esc(p.name) + '">' +
+      '<button type="button" data-act="minus" data-id="' + esc(p.id) + '" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
+      '<output aria-live="off">' + n + '</output>' +
+      '<button type="button" data-act="plus" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button>' +
+      '</div></li>';
+  }
+
+  function minText(c) {
+    return c.min ? 'Mínimo ' + c.min + ' unidades' : 'Mínimo por confirmar';
+  }
+
+  function renderCatalog() {
+    var html = cats.filter(function (c) { return state.group === 'all' || c.group === state.group; }).map(function (c) {
+      var items = prods.filter(function (p) { return p.category === c.id; });
+      if (!items.length) return '';
+      return '<article class="cat reveal in" data-cat="' + esc(c.id) + '">' +
+        '<figure class="cat-media"><img src="' + esc(c.image) + '" alt="' + esc(c.alt) + '" width="500" height="500"></figure>' +
+        '<div class="cat-body">' +
+        '<p class="kicker">' + esc(c.kicker) + '</p>' +
+        '<h3>' + esc(c.name) + '</h3>' +
+        '<p class="cat-desc">' + esc(c.description) + '</p>' +
+        '<ul class="facts"><li>' + esc(minText(c)) + '</li>' + (c.min ? '<li>Puedes combinar variedades</li>' : '') + '</ul>' +
+        '<ul class="items">' + items.map(itemHTML).join('') + '</ul>' +
+        '<p class="min-status" data-status-for="' + esc(c.id) + '"></p>' +
+        '</div></article>';
+    }).join('');
+    $('#catalogList').innerHTML = html;
+    updateMinStatus();
+  }
+
+  // Actualiza solo los números (sin reconstruir) para no perder el foco
+  function syncCatalog() {
+    $$('.item').forEach(function (li) {
+      var btn = $('[data-id]', li); if (!btn) return;
+      $('output', li).textContent = state.cart[btn.getAttribute('data-id')] || 0;
+    });
+    updateMinStatus();
+  }
+  function updateMinStatus() {
+    cats.forEach(function (c) {
+      var el = $('[data-status-for="' + c.id + '"]'); if (!el) return;
+      var u = catUnits(c.id);
+      el.className = 'min-status';
+      if (!u) { el.textContent = ''; return; }
+      if (c.min && u < c.min) { el.classList.add('warn'); el.textContent = 'Faltan ' + (c.min - u) + ' para el mínimo de ' + c.min + '.'; }
+      else if (c.min) { el.classList.add('ok'); el.textContent = u + ' unidades · mínimo cumplido.'; }
+      else { el.textContent = u + ' unidades · el mínimo se confirma por WhatsApp.'; }
+    });
+  }
+
+  /* ---------- Resumen ---------- */
+  function renderSummary() {
+    var box = $('#orderSummary');
+    var used = cats.filter(function (c) { return catUnits(c.id) > 0; });
+    if (!used.length) {
+      box.innerHTML = '<div class="sum-empty">Aún no has agregado productos. <a href="#catalogo">Ir al catálogo</a></div>';
+    } else {
+      box.innerHTML = used.map(function (c) {
+        var u = catUnits(c.id), chip;
+        if (c.min && u < c.min) chip = '<span class="chip warn">Faltan ' + (c.min - u) + ' para el mínimo de ' + c.min + '</span>';
+        else if (c.min) chip = '<span class="chip ok">Mínimo cumplido</span>';
+        else chip = '<span class="chip">Mínimo por confirmar</span>';
+        var lines = prods.filter(function (p) { return p.category === c.id && state.cart[p.id]; }).map(function (p) {
+          return '<li><span>' + esc(p.name) + '</span><div class="stepper" role="group" aria-label="Cantidad de ' + esc(p.name) + '">' +
+            '<button type="button" data-act="minus" data-id="' + esc(p.id) + '" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
+            '<output>' + state.cart[p.id] + '</output>' +
+            '<button type="button" data-act="plus" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button></div></li>';
+        }).join('');
+        return '<div class="sum-cat"><div class="sum-head"><h4>' + esc(c.name) + '</h4>' + chip + '</div><ul>' + lines + '</ul></div>';
+      }).join('');
+    }
+    var t = totalUnits();
+    $('#sumTotal').textContent = t;
+    $('#navCount').textContent = t;
+    $('#navCount').setAttribute('data-zero', t === 0 ? 'true' : 'false');
+    $('#miniUnits').textContent = t;
+    $('#miniCart').hidden = t === 0;
+    $('#clearCart').hidden = t === 0;
+    var st = $('#orderStatus');
+    st.setAttribute('data-s', state.status);
+    st.textContent = state.status === 'enviada' ? 'Enviada · pendiente' : 'Borrador';
+  }
+
+  function renderAll(focusId, focusAct) {
+    var active = document.activeElement;
+    var fid = focusId || (active && active.getAttribute && active.getAttribute('data-id'));
+    var fact = focusAct || (active && active.getAttribute && active.getAttribute('data-act'));
+    var inSummary = active && active.closest && active.closest('#orderSummary');
+    syncCatalog();
+    renderSummary();
+    renderCalendar();
+    updateCalNote();
+    if (fid && fact) {
+      var scope = inSummary ? '#orderSummary' : '#catalogList';
+      var target = $(scope + ' [data-id="' + fid + '"][data-act="' + fact + '"]') ||
+        $('#catalogList [data-id="' + fid + '"][data-act="' + fact + '"]');
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- Calendario ---------- */
+  function dayStatus(d) {
+    var today = startOfDay(new Date());
+    var first = addDays(today, leadDays());
+    var last = addDays(today, CFG.rules.maxAdvanceDays);
+    var key = iso(d);
+    if (d < first) return 'lead';
+    if (d > last) return 'far';
+    if (CFG.rules.blockedDates.indexOf(key) > -1) return 'blocked';
+    var cap = CFG.rules.capacityByDate[key];
+    if (cap != null && totalUnits() > cap) return 'full';
+    return 'ok';
+  }
+
+  function renderCalendar() {
+    var el = $('#calendar'); if (!el) return;
+    var today = startOfDay(new Date());
+    if (!calView) {
+      var base = state.date ? parseISO(state.date) : addDays(today, leadDays());
+      calView = new Date(base.getFullYear(), base.getMonth(), 1);
+    }
+    // Si la fecha elegida ya no cumple el plazo, se limpia
+    if (state.date && dayStatus(parseISO(state.date)) !== 'ok') { state.date = ''; save(); }
+
+    var firstDay = new Date(calView.getFullYear(), calView.getMonth(), 1);
+    var daysIn = new Date(calView.getFullYear(), calView.getMonth() + 1, 0).getDate();
+    var offset = (firstDay.getDay() + 6) % 7; // semana inicia en lunes
+    var minMonth = new Date(addDays(today, leadDays()).getFullYear(), addDays(today, leadDays()).getMonth(), 1);
+    var maxD = addDays(today, CFG.rules.maxAdvanceDays);
+    var maxMonth = new Date(maxD.getFullYear(), maxD.getMonth(), 1);
+    var h = '<div class="cal-head">' +
+      '<button type="button" class="cal-nav prev" data-cal="-1" aria-label="Mes anterior"' + (calView <= minMonth ? ' disabled' : '') + '><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+      '<span class="cal-title" aria-live="polite">' + esc(fmtMonth.format(firstDay)) + '</span>' +
+      '<button type="button" class="cal-nav next" data-cal="1" aria-label="Mes siguiente"' + (calView >= maxMonth ? ' disabled' : '') + '><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button></div>' +
+      '<div class="cal-grid" role="group" aria-label="Días del mes">';
+    ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(function (l) { h += '<span class="cal-dow" aria-hidden="true">' + l + '</span>'; });
+    for (var i = 0; i < offset; i++) h += '<span class="cal-blank"></span>';
+    for (var day = 1; day <= daysIn; day++) {
+      var d = new Date(calView.getFullYear(), calView.getMonth(), day);
+      var ok = dayStatus(d) === 'ok';
+      var key = iso(d);
+      h += '<button type="button" class="cal-day" data-date="' + key + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (state.date === key) + '" aria-label="' + esc(fmtLong.format(d)) + (ok ? '' : ' (no disponible para solicitar)') + '">' + day + '</button>';
+    }
+    h += '</div>';
+    el.innerHTML = h;
+    var pk = $('#calPicked');
+    pk.textContent = state.date ? 'Fecha elegida: ' + fmtLong.format(parseISO(state.date)) : '';
+  }
+
+  function updateCalNote() {
+    var n = leadDays();
+    $('#calNote').textContent = 'Se muestran las fechas que cumplen el plazo (' + n + ' días de anticipación' + (isLarge() ? ' para pedidos grandes o eventos' : ' para pedidos pequeños') + '). La disponibilidad se confirma por WhatsApp.';
+  }
+
+  function calKeys(e) {
+    var b = e.target.closest && e.target.closest('.cal-day'); if (!b) return;
+    var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    var d = addDays(parseISO(b.getAttribute('data-date')), step);
+    var t = $('#calendar [data-date="' + iso(d) + '"]');
+    if (t && !t.disabled) { t.focus(); return; }
+    if (t) { // deshabilitado: buscar el siguiente habilitado en esa dirección
+      var all = $$('#calendar .cal-day:not([disabled])');
+      var idx = all.indexOf(b); var nx = all[idx + (step > 0 ? 1 : -1)];
+      if (nx) nx.focus();
+    }
+  }
+
+  /* ---------- Ciudad ---------- */
+  function setCity(id, silent) {
+    if (!CFG.cities[id]) return;
+    state.city = id;
+    $$('[data-city-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-city-set') === id)); });
+    $$('input[name="city"]').forEach(function (r) { r.checked = r.value === id; });
+    var sel = $('#eCity'); if (sel) sel.value = id;
+    $$('[data-city-card]').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-city-card') === id); });
+    $$('.wa-pop a').forEach(function (a) { a.classList.toggle('pref', a.getAttribute('data-wa-city') === id); });
+    save();
+    if (!silent) toast('Ciudad: ' + CFG.cities[id].name + ' · ' + CFG.cities[id].phone);
+  }
+
+  function waLink(cityId, text) {
+    var c = CFG.cities[cityId];
+    return 'https://wa.me/' + c.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function fillContacts() {
+    $$('[data-wa-city]').forEach(function (a) { a.href = waLink(a.getAttribute('data-wa-city')); });
+  }
+
+  /* ---------- Mensajes de WhatsApp ---------- */
+  function buildOrderMessage() {
+    var L = [];
+    L.push('*Solicitud de pedido · La Criolla*');
+    L.push('Ciudad: ' + CFG.cities[state.city].name);
+    L.push('');
+    cats.forEach(function (c) {
+      var lines = prods.filter(function (p) { return p.category === c.id && state.cart[p.id]; });
+      if (!lines.length) return;
+      L.push('*' + c.name + '* (' + catUnits(c.id) + ' u.)');
+      lines.forEach(function (p) { L.push('• ' + p.name + ': ' + state.cart[p.id]); });
+      L.push('');
+    });
+    L.push('*Total de unidades:* ' + totalUnits());
+    L.push('Tipo: ' + (isLarge() ? 'Pedido grande / evento (1 semana de anticipación)' : 'Pedido pequeño (3 días de anticipación)'));
+    L.push('Fecha deseada: ' + fmtLong.format(parseISO(state.date)));
+    var z = $('#oZone').value.trim(); if (z) L.push('Zona de entrega: ' + z);
+    L.push('Nombre: ' + $('#oName').value.trim());
+    var n = $('#oNotes').value.trim(); if (n) L.push('Notas: ' + n);
+    L.push('');
+    L.push('Entiendo que mi solicitud queda pendiente de confirmación.');
+    return L.join('\n');
+  }
+
+  function buildEventMessage() {
+    var L = [];
+    var interest = $$('#eInterest input:checked').map(function (i) { return i.value; });
+    L.push('*Consulta para evento · La Criolla*');
+    L.push('Nombre: ' + $('#eName').value.trim());
+    L.push('Ciudad: ' + CFG.cities[$('#eCity').value].name);
+    L.push('Ocasión: ' + $('#eType').value);
+    var d = $('#eDate').value; if (d) L.push('Fecha del evento: ' + fmtLong.format(parseISO(d)));
+    var g = $('#eGuests').value; if (g) L.push('Personas (aprox.): ' + g);
+    if (interest.length) L.push('Productos de interés: ' + interest.join(', '));
+    var n = $('#eNotes').value.trim(); if (n) L.push('Detalles: ' + n);
+    L.push('');
+    L.push('Es una consulta; quedo atento a su propuesta.');
+    return L.join('\n');
+  }
+
+  /* ---------- Validación y envío ---------- */
+  function showErrors(box, errs) {
+    if (!errs.length) { box.hidden = true; box.innerHTML = ''; return false; }
+    box.hidden = false;
+    box.innerHTML = '<ul>' + errs.map(function (e) { return '<li><a href="#' + e.target + '" data-focus="' + e.target + '">' + esc(e.msg) + '</a></li>'; }).join('') + '</ul>';
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return true;
+  }
+
+  function openWA(url) {
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (e) {} } else { location.href = url; }
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    var errs = [];
+    if (!totalUnits()) errs.push({ msg: 'Agrega al menos un producto desde el catálogo.', target: 'catalogo' });
+    cats.forEach(function (c) {
+      var u = catUnits(c.id);
+      if (c.min && u > 0 && u < c.min) errs.push({ msg: c.name + ': faltan ' + (c.min - u) + ' unidades para el mínimo de ' + c.min + '.', target: 'catalogo' });
+    });
+    if (!$('#oName').value.trim()) errs.push({ msg: 'Escribe tu nombre.', target: 'oName' });
+    if (!state.date) errs.push({ msg: 'Elige una fecha que cumpla el plazo.', target: 'calendar' });
+    $('#oName').classList.toggle('invalid', !$('#oName').value.trim());
+    if (showErrors($('#orderErrors'), errs)) return;
+
+    var url = waLink(state.city, buildOrderMessage());
+    state.status = 'enviada';
+    renderSummary();
+    $('#resendLink').href = url;
+    $('#orderSent').hidden = false;
+    openWA(url);
+  }
+
+  function submitEvent(e) {
+    e.preventDefault();
+    var errs = [];
+    if (!$('#eName').value.trim()) errs.push({ msg: 'Escribe tu nombre.', target: 'eName' });
+    var d = $('#eDate').value;
+    if (d) {
+      var min = addDays(startOfDay(new Date()), CFG.rules.leadDaysLarge);
+      if (parseISO(d) < min) errs.push({ msg: 'Para eventos pedimos al menos ' + CFG.rules.leadDaysLarge + ' días de anticipación.', target: 'eDate' });
+    }
+    if (showErrors($('#eventErrors'), errs)) return;
+    var url = waLink($('#eCity').value, buildEventMessage());
+    openWA(url);
+  }
+
+  /* ---------- UI general ---------- */
+  var toastT;
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function setDrawer(open) {
+    var d = $('#drawer'), b = $('#burger');
+    d.classList.toggle('open', open);
+    d.setAttribute('aria-hidden', String(!open));
+    b.setAttribute('aria-expanded', String(open));
+    b.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  function setWaPop(open) {
+    $('#waPop').hidden = !open;
+    $('#waBtn').setAttribute('aria-expanded', String(open));
+  }
+
+  function init() {
+    load();
+
+    // Selects del formulario de eventos
+    $('#eCity').innerHTML = Object.keys(CFG.cities).map(function (k) { return '<option value="' + k + '">' + esc(CFG.cities[k].name) + '</option>'; }).join('');
+    $('#eType').innerHTML = CFG.occasions.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('');
+    $('#eInterest').innerHTML = cats.map(function (c) {
+      return '<label><input type="checkbox" value="' + esc(c.name) + '"><span>' + esc(c.name) + '</span></label>';
+    }).join('');
+    $('#eDate').min = iso(addDays(startOfDay(new Date()), CFG.rules.leadDaysLarge));
+
+    $('#oEvent').checked = state.isEvent;
+    renderTabs();
+    renderCatalog();
+    renderSummary();
+    renderCalendar();
+    updateCalNote();
+    fillContacts();
+    setCity(state.city, true);
+
+    // Clics (delegación)
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var step = t.closest && t.closest('[data-act]');
+      if (step) { change(step.getAttribute('data-id'), step.getAttribute('data-act') === 'plus' ? 1 : -1); return; }
+      var tab = t.closest && t.closest('.tab');
+      if (tab) { state.group = tab.getAttribute('data-group'); renderTabs(); renderCatalog(); return; }
+      var cs = t.closest && t.closest('[data-city-set]');
+      if (cs) { setCity(cs.getAttribute('data-city-set')); if ($('#drawer').classList.contains('open')) setDrawer(false); return; }
+      var cn = t.closest && t.closest('[data-cal]');
+      if (cn && !cn.disabled) { calView = new Date(calView.getFullYear(), calView.getMonth() + (+cn.getAttribute('data-cal')), 1); renderCalendar(); return; }
+      var day = t.closest && t.closest('.cal-day');
+      if (day && !day.disabled) {
+        state.date = day.getAttribute('data-date'); state.status = 'borrador'; save(); renderCalendar();
+        var again = $('#calendar [data-date="' + state.date + '"]'); if (again) again.focus();
+        return;
+      }
+      var fl = t.closest && t.closest('[data-focus]');
+      if (fl) {
+        var id = fl.getAttribute('data-focus'), tg = document.getElementById(id);
+        if (tg) { e.preventDefault(); tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (/^(INPUT|SELECT|TEXTAREA)$/.test(tg.tagName)) tg.focus({ preventScroll: true }); }
+        return;
+      }
+      if (t.closest && t.closest('#waBtn')) { setWaPop($('#waPop').hidden); return; }
+      if (!(t.closest && t.closest('#wa'))) setWaPop(false);
+      if (t.closest && t.closest('#drawer nav a')) setDrawer(false);
+    });
+
+    $('#calendar').addEventListener('keydown', calKeys);
+    $('#burger').addEventListener('click', function () { setDrawer(!$('#drawer').classList.contains('open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!$('#waPop').hidden) { setWaPop(false); $('#waBtn').focus(); }
+        if ($('#drawer').classList.contains('open')) { setDrawer(false); $('#burger').focus(); }
+      }
+    });
+
+    $('#clearCart').addEventListener('click', function () {
+      state.cart = {}; state.status = 'borrador'; $('#orderSent').hidden = true; save(); renderAll(); toast('Pedido vaciado');
+    });
+
+    $$('input[name="city"]').forEach(function (r) { r.addEventListener('change', function () { setCity(r.value); }); });
+    $('#eCity').addEventListener('change', function () { setCity($('#eCity').value, true); });
+    $('#oEvent').addEventListener('change', function () {
+      state.isEvent = $('#oEvent').checked; state.status = 'borrador';
+      calView = null; save(); renderCalendar(); updateCalNote();
+      if (state.isEvent) toast('Para eventos: al menos ' + CFG.rules.leadDaysLarge + ' días de anticipación');
+    });
+    $('#oName').addEventListener('input', function () { this.classList.remove('invalid'); });
+
+    $('#orderForm').addEventListener('submit', submitOrder);
+    $('#eventForm').addEventListener('submit', submitEvent);
+
+    // Logo mini del encabezado: aparece al pasar el logo grande
+    var header = $('#siteHeader'), hero = $('#heroLogo');
+    if ('IntersectionObserver' in window && hero) {
+      new IntersectionObserver(function (en) {
+        header.classList.toggle('show-logo', !en[0].isIntersecting);
+      }, { rootMargin: '-' + 70 + 'px 0px 0px 0px' }).observe(hero);
+    } else { header.classList.add('show-logo'); }
+
+    // Resaltar enlace activo en el menú
+    if ('IntersectionObserver' in window) {
+      var links = $$('.nav a');
+      var spy = new IntersectionObserver(function (en) {
+        en.forEach(function (x) {
+          if (x.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + x.target.id); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      $$('main section[id]').forEach(function (s) { spy.observe(s); });
+
+      var rv = new IntersectionObserver(function (en) {
+        en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rv.unobserve(x.target); } });
+      }, { threshold: 0.12 });
+      $$('.reveal:not(.in)').forEach(function (r) { rv.observe(r); });
+    } else { $$('.reveal').forEach(function (r) { r.classList.add('in'); }); }
+
+    // Seguro: el botón de WhatsApp siempre debe existir y verse
+    setInterval(function () {
+      var w = $('#wa');
+      if (!w) return;
+      if (w.parentNode !== document.body) document.body.appendChild(w);
+      if (getComputedStyle(w).display === 'none') w.style.display = 'flex';
+    }, 3000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
