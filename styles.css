@@ -24,7 +24,7 @@
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-r:env(safe-area-inset-right,0px);
-  --head-h:64px;
+  --head-h:60px;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
@@ -73,13 +73,14 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--navy);line-heig
 .logo-crop img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* ---------- Encabezado ---------- */
-.site-header{position:sticky;top:0;z-index:100;color:var(--navy);background:#6FA8DC;box-shadow:0 3px 8px rgba(1,26,55,.35);overflow:hidden}
-.flag{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.site-header .bar{position:relative;z-index:1} /* franjas de la bandera argentina */
+.site-header{position:sticky;top:0;z-index:100;color:var(--navy);background:var(--ivory);box-shadow:0 2px 10px rgba(1,26,55,.18)}
+.site-header .bar{position:relative}
+/* Banner de la bandera (no fija): se ve al inicio y se va al bajar */
+.flag-banner{width:100%;aspect-ratio:2048/180;max-height:132px;background:var(--bn-m,url(public/banners/banner-1-m.webp)) center/cover no-repeat;background-color:#4f8fd0}
+@media (min-width:700px){.flag-banner{background-image:var(--bn,url(public/banners/banner-1.webp))}}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--head-h)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);flex:none}
-.sun{width:46px;height:46px;will-change:transform;filter:drop-shadow(0 1px 1px rgba(1,26,55,.25))}
-.brand-name{display:none;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.5rem;line-height:1;white-space:nowrap;opacity:0;transition:opacity .35s}
+.brand-name{display:block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.5rem;line-height:1;white-space:nowrap;opacity:0;transition:opacity .35s}
 .site-header.show-logo .brand-name{opacity:1}
 .nav{display:none}
 .bar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
@@ -317,7 +318,6 @@ input.invalid,select.invalid{border-color:#b0482b}
 
 /* ===================== Tablet ===================== */
 @media (min-width:640px){
-  .brand-name{display:block}
   .section{padding:92px 0}
   .hero-cta{flex-direction:row;justify-content:center;max-width:none}
   .row2{grid-template-columns:1fr 1fr}
@@ -332,12 +332,14 @@ input.invalid,select.invalid{border-color:#b0482b}
 
 /* ===================== Escritorio ===================== */
 @media (min-width:960px){
-  :root{--head-h:84px}
+  :root{--head-h:68px}
   html{scroll-padding-top:calc(var(--head-h) + 8px)}
   .burger,.drawer{display:none}
   .nav{display:flex;gap:30px;margin-left:34px;margin-right:auto}
   .nav a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;text-decoration:none;color:var(--navy);padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .25s,color .25s}
   .nav a:hover,.nav a.active{border-bottom-color:var(--bordo)}
+  .nav a{display:inline-block;transform-origin:center;transition:transform .2s ease,border-color .25s}
+  .nav a:hover{transform:scale(1.1)}
   .bar-right{margin-left:0;gap:22px}
   .cart-link{display:inline-flex}
   .hero-grid{padding:44px 0 88px}

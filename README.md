@@ -24,3 +24,6 @@ Son referencias provisionales (se ven suaves en pantallas grandes). Reemplázala
 
 ## Límite importante
 GitHub Pages es un sitio sin servidor: las reglas (mínimo de 6, plazos) se validan en el navegador y cada pedido se confirma por WhatsApp. No hay validación en servidor.
+
+## Banner de la bandera
+Están los 4 banners en `public/banners/`. El que se usa es el 1. Para cambiarlo, en `styles.css` busca `banner-1` (aparece dos veces, la versión de celular `-m` y la de computador) y cambia el número por 2, 3 o 4.

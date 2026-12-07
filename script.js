@@ -388,78 +388,6 @@
   }
 
 
-  /* ---------- Bandera ondulada con movimiento suave (franja superior) ----------
-     Se dibuja "como tela": las franjas se desplazan con ondas y cada pliegue
-     recibe luz/sombra según su pendiente. Con "reducir movimiento" queda quieta. */
-  function initFlag() {
-    var cv = $('#flagCanvas'); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), sun = $('.sun');
-    var W = 0, H = 0, img = null, t0 = performance.now(), last = 0;
-    var CEL = [111, 168, 220], IVO = [245, 240, 231];
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function size() {
-      var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
-      W = Math.max(60, Math.round(w / 1.5)); H = Math.max(24, Math.round(h / 1.5));
-      cv.width = W; cv.height = H; img = ctx.createImageData(W, H); return true;
-    }
-    function wave(x, y, t) {
-      // tres ondas: dos grandes (forma de la tela) y una fina (arrugas pequeñas)
-      var A1 = H * 0.17, A2 = H * 0.07, A3 = H * 0.018;
-      var k1 = 2 * Math.PI / (W * 0.62), k2 = 2 * Math.PI / (W * 0.27), k3 = 2 * Math.PI / (W * 0.11);
-      var p1 = k1 * x - t * 0.9 + y * 0.05, p2 = k2 * x - t * 1.6 + y * 0.07 + 1.3, p3 = k3 * x - t * 2.4 + y * 0.12 + 2.1;
-      return {
-        off: A1 * Math.sin(p1) + A2 * Math.sin(p2) + A3 * Math.sin(p3),
-        sx: A1 * k1 * Math.cos(p1) + A2 * k2 * Math.cos(p2) + A3 * k3 * Math.cos(p3),
-        sy: A1 * 0.05 * Math.cos(p1) + A2 * 0.07 * Math.cos(p2) + A3 * 0.12 * Math.cos(p3),
-        curv: A1 * k1 * k1 * Math.sin(p1) + A2 * k2 * k2 * Math.sin(p2)   // >0 en valles (concavo)
-      };
-    }
-    function smooth(e0, e1, v) { var u = Math.min(1, Math.max(0, (v - e0) / (e1 - e0))); return u * u * (3 - 2 * u); }
-    // luz de arriba-izquierda; H = vector medio para el brillo satinado
-    var LX = -0.45, LY = -0.55, LZ = 0.70, HX = -0.22, HY = -0.28, HZ = 0.93;
-    function draw(now) {
-      if (!img && !size()) return;
-      var t = (now - t0) / 1000, d = img.data, i = 0, flat = LZ;
-      // barrido de luz: un reflejo ancho que viaja por la tela
-      var sweep = ((t * 0.07) % 1.4) - 0.2;
-      for (var y = 0; y < H; y++) {
-        for (var x = 0; x < W; x++) {
-          var o = wave(x, y, t), yy = (y - o.off) / H;
-          var m = smooth(0.333 - 0.012, 0.333 + 0.012, yy) * (1 - smooth(0.667 - 0.012, 0.667 + 0.012, yy));
-          // normal de la superficie (pendiente aumentada para que el relieve se note)
-          var nx = -o.sx * 0.9, ny = -o.sy * 0.9, nz = 1, inv = 1 / Math.sqrt(nx * nx + ny * ny + 1);
-          nx *= inv; ny *= inv; nz *= inv;
-          var dif = (nx * LX + ny * LY + nz * LZ) / flat;            // 1 = tela plana
-          var spec = Math.pow(Math.max(0, nx * HX + ny * HY + nz * HZ), 40);
-          var ao = Math.max(0, Math.min(1, o.curv * 0.5));            // sombra en el fondo de los pliegues
-          var f = 0.70 + 0.30 * dif - 0.10 * ao;                      // luz difusa + oclusión
-          var u = x / W, band = Math.max(0, 1 - Math.abs(u - sweep) * 3.2);   // reflejo que viaja
-          var gl = spec * 0.20 + band * 0.07 * (0.4 + dif * 0.6);
-          var edge = 1 - 0.10 * Math.pow(Math.abs(u - 0.5) * 2, 3);   // oscurece levemente los extremos
-          f *= edge;
-          var r = CEL[0] + (IVO[0] - CEL[0]) * m, g = CEL[1] + (IVO[1] - CEL[1]) * m, b = CEL[2] + (IVO[2] - CEL[2]) * m;
-          d[i]     = Math.min(255, r * f + 255 * gl);
-          d[i + 1] = Math.min(255, g * f + 255 * gl);
-          d[i + 2] = Math.min(255, b * f + 255 * gl);
-          d[i + 3] = 255; i += 4;
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-      if (sun) {   // el sol acompaña el movimiento de la tela
-        var sx = (sun.getBoundingClientRect().left + sun.clientWidth / 2) / cv.clientWidth * W;
-        var w2 = wave(sx, H / 2, t);
-        var dy = Math.max(-7, Math.min(7, w2.off * cv.clientHeight / H));
-        sun.style.transform = 'translateY(' + dy.toFixed(1) + 'px) rotate(' + Math.max(-12, Math.min(12, -w2.sx * 9)).toFixed(1) + 'deg)';
-      }
-    }
-    function loop(now) {
-      if (now - last > 40) { last = now; draw(now); }   // ~25 cuadros por segundo
-      requestAnimationFrame(loop);
-    }
-    window.addEventListener('resize', function () { img = null; if (still) draw(performance.now()); });
-    if (still) draw(performance.now() + 1200); else requestAnimationFrame(loop);
-  }
-
   /* ---------- UI general ---------- */
   var toastT;
   function toast(msg) {
@@ -483,7 +411,6 @@
 
   function init() {
     load();
-    initFlag();
 
     // Selects del formulario de eventos
     $('#eCity').innerHTML = Object.keys(CFG.cities).map(function (k) { return '<option value="' + k + '">' + esc(CFG.cities[k].name) + '</option>'; }).join('');
