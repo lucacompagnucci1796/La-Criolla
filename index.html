@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Criolla · Cocina Argentina · Bogotá y Medellín</title>
+<meta name="description" content="Empanadas argentinas (carne, caprese y vegetarianas) y facturas argentinas. Pedidos por cantidades y para eventos en Bogotá y Medellín.">
+<meta name="theme-color" content="#7A1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='24' fill='%23E8A93A'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ===== Sol decorativo reutilizable ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sun" viewBox="0 0 200 200">
+      <g fill="#E8A93A">
+        <g id="rays">
+          <path d="M100 8 L108 52 L92 52 Z"/>
+        </g>
+        <use href="#rays" transform="rotate(15 100 100)"/><use href="#rays" transform="rotate(30 100 100)"/>
+        <use href="#rays" transform="rotate(45 100 100)"/><use href="#rays" transform="rotate(60 100 100)"/>
+        <use href="#rays" transform="rotate(75 100 100)"/><use href="#rays" transform="rotate(90 100 100)"/>
+        <use href="#rays" transform="rotate(105 100 100)"/><use href="#rays" transform="rotate(120 100 100)"/>
+        <use href="#rays" transform="rotate(135 100 100)"/><use href="#rays" transform="rotate(150 100 100)"/>
+        <use href="#rays" transform="rotate(165 100 100)"/><use href="#rays" transform="rotate(180 100 100)"/>
+        <use href="#rays" transform="rotate(195 100 100)"/><use href="#rays" transform="rotate(210 100 100)"/>
+        <use href="#rays" transform="rotate(225 100 100)"/><use href="#rays" transform="rotate(240 100 100)"/>
+        <use href="#rays" transform="rotate(255 100 100)"/><use href="#rays" transform="rotate(270 100 100)"/>
+        <use href="#rays" transform="rotate(285 100 100)"/><use href="#rays" transform="rotate(300 100 100)"/>
+        <use href="#rays" transform="rotate(315 100 100)"/><use href="#rays" transform="rotate(330 100 100)"/>
+        <use href="#rays" transform="rotate(345 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="36" fill="#F2B84B"/>
+      <circle cx="100" cy="100" r="36" fill="none" stroke="#C98A1E" stroke-width="2"/>
+      <path d="M86 94q4-4 8 0M106 94q4-4 8 0M100 98v10q-3 2-6 0M90 116q10 7 20 0" fill="none" stroke="#B87814" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== Barra superior ===== -->
+<div class="topbar">
+  <span>📍 Bogotá y Medellín</span>
+  <span class="dot">·</span>
+  <span>Pedidos por cantidades y para eventos</span>
+  <span class="dot hide-sm">·</span>
+  <a class="hide-sm" href="https://wa.me/573022574270" target="_blank" rel="noopener">WhatsApp +57 302 257 4270</a>
+</div>
+
+<!-- ===== Navegación ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand" aria-label="La Criolla, inicio">
+      <img src="img/logo.jpg" alt="La Criolla · Cocina Argentina" class="brand-logo"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="brand-fallback" style="display:none">
+        <svg class="brand-sun"><use href="#sun"/></svg>
+        <span><b>La Criolla</b><small>Cocina Argentina</small></span>
+      </span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#carta">Carta</a>
+      <a href="#pedido">Haz tu pedido</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn btn-wa sm hide-sm" href="https://wa.me/573022574270" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+      Pedir por WhatsApp
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="line"></span> Cocina Argentina</p>
+      <h1>Empanadas y facturas con <em>alma criolla</em>.</h1>
+      <p class="lead">Empanadas de carne, caprese y vegetarianas, y facturas argentinas clásicas. Para tu mesa de todos los días o para tu próximo evento, en <strong>Bogotá</strong> y <strong>Medellín</strong>.</p>
+      <div class="hero-cta">
+        <a href="#pedido" class="btn btn-primary">Armar mi pedido</a>
+        <a href="#eventos" class="btn btn-ghost">Cotizar un evento</a>
+      </div>
+      <ul class="badges">
+        <li><b>3</b> sabores de empanada</li>
+        <li><b>5</b> facturas clásicas</li>
+        <li><b>2</b> ciudades</li>
+      </ul>
+    </div>
+    <div class="hero-art reveal">
+      <svg class="hero-sun"><use href="#sun"/></svg>
+      <div class="arch">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Docena_de_Empanadas_Caseras_Argentinas.jpg?width=1000"
+             alt="Docena de empanadas argentinas caseras" onerror="imgFail(this,'Empanadas argentinas')">
+      </div>
+      <div class="sticker s1">Hechas para compartir</div>
+      <div class="sticker s2">Pedidos por cantidades</div>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-in">
+    <span>Empanadas de carne</span><i>☀</i><span>Empanadas caprese</span><i>☀</i><span>Empanadas vegetarianas</span><i>☀</i>
+    <span>Cañoncitos</span><i>☀</i><span>Bolas de fraile</span><i>☀</i><span>Vigilantes</span><i>☀</i>
+    <span>Empanadas de carne</span><i>☀</i><span>Empanadas caprese</span><i>☀</i><span>Empanadas vegetarianas</span><i>☀</i>
+    <span>Cañoncitos</span><i>☀</i><span>Bolas de fraile</span><i>☀</i><span>Vigilantes</span><i>☀</i>
+  </div>
+</div>
+
+<!-- ===== CARTA ===== -->
+<section class="section" id="carta">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow center"><span class="line"></span> Nuestra carta <span class="line"></span></p>
+      <h2>Lo que sale de nuestro horno</h2>
+      <p class="sub">Elige tus cantidades directamente aquí y pasa a “Haz tu pedido”. Los precios son estimativos y se confirman por WhatsApp.</p>
+    </header>
+
+    <div class="tabs reveal" role="tablist" aria-label="Categorías">
+      <button class="tab active" role="tab" data-cat="all">Todo</button>
+      <button class="tab" role="tab" data-cat="empanadas">Empanadas</button>
+      <button class="tab" role="tab" data-cat="facturas">Facturas</button>
+    </div>
+
+    <div id="empanadasBlock" class="cat-block">
+      <div class="cat-banner reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Empanadas_cordobesas_%28Argentina%29_caseras.JPG?width=1400"
+             alt="Empanadas argentinas caseras" onerror="imgFail(this,'Empanadas')">
+        <div class="cat-banner-txt">
+          <h3>Empanadas</h3>
+          <p>Masa de trigo, repulgue a la antigua y rellenos argentinos clásicos.</p>
+        </div>
+      </div>
+      <div class="grid" id="gridEmpanadas"></div>
+    </div>
+
+    <div id="facturasBlock" class="cat-block">
+      <div class="cat-banner reveal">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Facturas_en_plato_%28cropped%29.jpg?width=1400"
+             alt="Facturas argentinas variadas" onerror="imgFail(this,'Facturas argentinas')">
+        <div class="cat-banner-txt">
+          <h3>Facturas argentinas</h3>
+          <p>La merienda de siempre: dulce de leche, crema pastelera y azúcar.</p>
+        </div>
+      </div>
+      <div class="rows" id="gridFacturas"></div>
+    </div>
+
+    <p class="note reveal">* Precios estimativos en pesos colombianos, tomados como referencia de empanadas argentinas artesanales en Colombia y ajustados. Pueden variar según ciudad, temporada y cantidad.</p>
+  </div>
+</section>
+
+<!-- ===== PEDIDO ===== -->
+<section class="section tinted" id="pedido">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow center"><span class="line"></span> Haz tu pedido <span class="line"></span></p>
+      <h2>Pide por cantidades</h2>
+      <p class="sub">Arma tu pedido, mira el descuento por volumen y envíalo listo por WhatsApp.</p>
+    </header>
+
+    <div class="order-grid">
+      <div class="panel reveal">
+        <h3>Atajos</h3>
+        <div class="presets">
+          <button class="preset" data-preset="docena">
+            <b>Docena mixta</b><span>6 carne · 3 caprese · 3 vegetarianas</span>
+          </button>
+          <button class="preset" data-preset="media">
+            <b>Media docena de carne</b><span>6 empanadas de carne</span>
+          </button>
+          <button class="preset" data-preset="merienda">
+            <b>Merienda argentina</b><span>12 facturas surtidas</span>
+          </button>
+          <button class="preset" data-preset="oficina">
+            <b>Pedido de oficina</b><span>36 empanadas surtidas</span>
+          </button>
+        </div>
+
+        <h3 class="mt">Tu pedido</h3>
+        <div id="cartList" class="cart-list"></div>
+        <div id="cartEmpty" class="empty">Aún no has agregado productos. Usa los botones <b>+</b> de la carta o un atajo.</div>
+
+        <div class="tier">
+          <div class="tier-bar"><span id="tierFill"></span></div>
+          <p id="tierMsg">Descuento por volumen desde 24 unidades.</p>
+          <ul class="tier-list">
+            <li data-t="24"><b>24+</b> 5%</li>
+            <li data-t="50"><b>50+</b> 10%</li>
+            <li data-t="100"><b>100+</b> 15%</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="panel form reveal" id="orderForm" autocomplete="on">
+        <h3>Tus datos</h3>
+        <div class="row2">
+          <label>Nombre
+            <input name="nombre" id="oNombre" required placeholder="Tu nombre">
+          </label>
+          <label>Ciudad
+            <select name="ciudad" id="oCiudad" required>
+              <option value="Bogotá">Bogotá</option>
+              <option value="Medellín">Medellín</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label>Fecha deseada
+            <input type="date" name="fecha" id="oFecha">
+          </label>
+          <label>Hora aproximada
+            <input type="time" name="hora" id="oHora">
+          </label>
+        </div>
+        <label>Barrio / zona de entrega
+          <input name="zona" id="oZona" placeholder="Ej: Chapinero, El Poblado…">
+        </label>
+        <label>Notas (alergias, salsas, indicaciones)
+          <textarea name="notas" id="oNotas" rows="3" placeholder="Cuéntanos lo que necesitemos saber"></textarea>
+        </label>
+
+        <div class="totals">
+          <div><span>Unidades</span><b id="tUnits">0</b></div>
+          <div><span>Subtotal</span><b id="tSub">$0</b></div>
+          <div class="disc"><span>Descuento <em id="tPct">0%</em></span><b id="tDisc">−$0</b></div>
+          <div class="grand"><span>Total estimado</span><b id="tTotal">$0</b></div>
+        </div>
+        <p class="tiny">El domicilio y el total final se confirman por WhatsApp.</p>
+
+        <button type="submit" class="btn btn-wa block" id="sendOrder">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+          Enviar pedido por WhatsApp
+        </button>
+        <button type="button" class="link-btn" id="clearCart">Vaciar pedido</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTOS ===== -->
+<section class="section events" id="eventos">
+  <div class="wrap">
+    <div class="events-grid">
+      <div class="events-copy reveal">
+        <p class="eyebrow light"><span class="line"></span> Eventos</p>
+        <h2>Hacemos pedidos para eventos</h2>
+        <p class="lead">Cumpleaños, reuniones de empresa, cocteles, matrimonios, ferias y celebraciones familiares. Cuéntanos qué vas a celebrar y te enviamos una propuesta.</p>
+        <ul class="checks">
+          <li>Empanadas surtidas y facturas para meriendas</li>
+          <li>Cantidades grandes con descuento por volumen</li>
+          <li>Entrega en Bogotá y Medellín</li>
+          <li>Cotización personalizada por WhatsApp</li>
+        </ul>
+      </div>
+
+      <form class="calc reveal" id="eventForm">
+        <h3>Calculadora para tu evento</h3>
+        <label>Tipo de evento
+          <select id="eType">
+            <option value="4" data-label="Coctel / picada">Coctel / picada (4 empanadas p/p)</option>
+            <option value="6" data-label="Almuerzo o cena">Almuerzo o cena informal (6 empanadas p/p)</option>
+            <option value="3" data-label="Reunión de oficina">Reunión de oficina (3 empanadas p/p)</option>
+            <option value="2" data-label="Merienda">Merienda (2 empanadas + 2 facturas p/p)</option>
+          </select>
+        </label>
+        <label>Invitados: <b id="eGuestsVal">30</b>
+          <input type="range" id="eGuests" min="10" max="300" step="5" value="30">
+        </label>
+        <div class="row2">
+          <label>Ciudad
+            <select id="eCity"><option>Bogotá</option><option>Medellín</option></select>
+          </label>
+          <label>Fecha del evento
+            <input type="date" id="eDate">
+          </label>
+        </div>
+        <label>Tu nombre
+          <input id="eName" placeholder="Nombre">
+        </label>
+
+        <div class="calc-out">
+          <div><span>Empanadas sugeridas</span><b id="eEmp">0</b></div>
+          <div><span>Facturas sugeridas</span><b id="eFac">0</b></div>
+          <div class="grand"><span>Presupuesto estimado</span><b id="eTotal">$0</b></div>
+        </div>
+        <p class="tiny">Estimación con mezcla 40% carne · 30% caprese · 30% vegetarianas y descuento por volumen. La propuesta final puede variar.</p>
+        <button class="btn btn-wa block" type="submit">Cotizar este evento por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COBERTURA ===== -->
+<section class="section" id="cobertura">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow center"><span class="line"></span> Cobertura <span class="line"></span></p>
+      <h2>Llegamos a Bogotá y Medellín</h2>
+      <p class="sub">Selecciona tu ciudad y escríbenos para confirmar tu zona.</p>
+    </header>
+
+    <div class="cities reveal">
+      <button class="city active" data-city="Bogotá">
+        <span class="pin">📍</span>
+        <b>Bogotá</b>
+        <small>Hogares, oficinas y eventos</small>
+      </button>
+      <button class="city" data-city="Medellín">
+        <span class="pin">📍</span>
+        <b>Medellín</b>
+        <small>Hogares, oficinas y eventos</small>
+      </button>
+    </div>
+
+    <div class="city-card reveal" id="cityCard">
+      <div>
+        <h3 id="cityName">Bogotá</h3>
+        <p id="cityText">Atendemos pedidos por cantidades y eventos en Bogotá. Escríbenos tu barrio y fecha para confirmar disponibilidad y valor del domicilio.</p>
+      </div>
+      <a id="cityWa" class="btn btn-wa" target="_blank" rel="noopener" href="#">Consultar mi zona</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PASOS ===== -->
+<section class="section tinted steps-sec">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2>Así de fácil</h2>
+    </header>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><h4>Elige</h4><p>Escoge tus empanadas y facturas en la carta.</p></li>
+      <li class="reveal"><span>2</span><h4>Arma</h4><p>Revisa cantidades y el descuento por volumen.</p></li>
+      <li class="reveal"><span>3</span><h4>Envía</h4><p>Mándanos el pedido por WhatsApp.</p></li>
+      <li class="reveal"><span>4</span><h4>Disfruta</h4><p>Confirmamos fecha, valor y entrega.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <header class="sec-head reveal">
+      <p class="eyebrow center"><span class="line"></span> Preguntas frecuentes <span class="line"></span></p>
+      <h2>Antes de pedir</h2>
+    </header>
+    <div class="faq reveal">
+      <details open><summary>¿Hacen pedidos para eventos?</summary><p>Sí. Hacemos pedidos para cumpleaños, reuniones de empresa, cocteles y celebraciones. Usa la calculadora de eventos o escríbenos por WhatsApp.</p></details>
+      <details><summary>¿En qué ciudades tienen alcance?</summary><p>Tenemos alcance en Bogotá y Medellín. Confirma tu barrio por WhatsApp.</p></details>
+      <details><summary>¿Hay opciones vegetarianas?</summary><p>Sí: empanadas caprese (tomate, mozzarella y albahaca) y empanadas vegetarianas de verdura.</p></details>
+      <details><summary>¿Los precios son definitivos?</summary><p>Son precios estimativos de la maqueta. El valor final, el domicilio y la disponibilidad se confirman por WhatsApp.</p></details>
+      <details><summary>¿Con cuánta anticipación debo pedir?</summary><p>Para cantidades grandes o eventos, entre más pronto nos escribas, mejor. Te confirmamos disponibilidad por WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta">
+  <div class="wrap cta-in">
+    <svg class="cta-sun"><use href="#sun"/></svg>
+    <h2>¿Listo para probar La Criolla?</h2>
+    <p>Escríbenos y te ayudamos a armar tu pedido.</p>
+    <a class="btn btn-gold" href="https://wa.me/573022574270?text=Hola%20La%20Criolla%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div>
+      <b class="foot-brand">La Criolla</b>
+      <span>Cocina Argentina · Bogotá y Medellín</span>
+    </div>
+    <div>
+      <a href="https://wa.me/573022574270" target="_blank" rel="noopener">WhatsApp +57 302 257 4270</a>
+    </div>
+    <div class="credits">
+      Fotos: <a href="https://commons.wikimedia.org/wiki/File:Docena_de_Empanadas_Caseras_Argentinas.jpg" target="_blank" rel="noopener">Docena de empanadas</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Empanadas_cordobesas_(Argentina)_caseras.JPG" target="_blank" rel="noopener">Empanadas cordobesas</a> y
+      <a href="https://commons.wikimedia.org/wiki/File:Facturas_en_plato_(cropped).jpg" target="_blank" rel="noopener">Facturas</a>
+      · Wikimedia Commons (licencias Creative Commons; revisar autoría en cada enlace).
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" href="https://wa.me/573022574270?text=Hola%20La%20Criolla%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+</a>
+
+<!-- Resumen flotante del pedido -->
+<a href="#pedido" class="mini-cart" id="miniCart" hidden>
+  🛒 <b id="miniUnits">0</b> unidades · <b id="miniTotal">$0</b>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Si una foto externa no carga, se muestra un diseño de respaldo con la marca */
+function imgFail(el, label){
+  el.onerror = null;
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='#FDF1D4'/><g fill='#E8A93A' opacity='.85'><circle cx='400' cy='270' r='70'/></g><g stroke='#E8A93A' stroke-width='10' stroke-linecap='round' opacity='.8'>"
+   + Array.from({length:16}).map(function(_,i){var a=i*Math.PI/8;return "<line x1='"+(400+95*Math.cos(a))+"' y1='"+(270+95*Math.sin(a))+"' x2='"+(400+135*Math.cos(a))+"' y2='"+(270+135*Math.sin(a))+"'/>";}).join('')
+   + "</g><text x='400' y='470' text-anchor='middle' font-family='Georgia,serif' font-size='44' font-weight='700' fill='#7A1020'>"+label+"</text><text x='400' y='515' text-anchor='middle' font-family='Georgia,serif' font-size='22' letter-spacing='6' fill='#12305C'>LA CRIOLLA</text></svg>";
+  el.src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>
