@@ -15,13 +15,15 @@ const PRODUCTS = [
   { id: "carne", cat: "empanadas", name: "Empanada de carne", tag: "Clásica",
     desc: "Carne cortada a cuchillo con cebolla, huevo, aceituna y comino. La criolla de siempre.",
     price: 7500,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Empanadas_cordobesas_%28Argentina%29_caseras.JPG?width=900" },
+    img: "https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&fit=crop&w=900&q=80" },
   { id: "caprese", cat: "empanadas", name: "Empanada caprese", tag: "Vegetariana", green: true,
     desc: "Tomate, mozzarella y albahaca fresca. Cremosa, aromática y 100% vegetariana.",
-    price: 7500, img: "img/empanada-caprese.jpg" },
+    price: 7500,
+    img: "https://images.unsplash.com/photo-1751022910690-b7702d897e15?auto=format&fit=crop&w=900&q=80" },
   { id: "verdura", cat: "empanadas", name: "Empanada vegetariana", tag: "Vegetariana", green: true,
     desc: "Verdura salteada con espinaca, cebolla y queso. Ligera y llena de sabor.",
-    price: 7000, img: "img/empanada-vegetariana.jpg" },
+    price: 7000,
+    img: "https://images.unsplash.com/photo-1767065625953-e45e73416f37?auto=format&fit=crop&w=900&q=80" },
 
   { id: "canoncito", cat: "facturas", name: "Cañoncito de dulce de leche",
     desc: "Cono de hojaldre crocante relleno de dulce de leche.", price: 5500 },
@@ -266,33 +268,74 @@ function setCity(city) {
 $$(".city").forEach(c => c.addEventListener("click", () => setCity(c.dataset.city)));
 
 /* ---------- tabs ---------- */
-$$(".tab").forEach(tab => tab.addEventListener("click", () => {
-  $$(".tab").forEach(t => t.classList.toggle("active", t === tab));
-  const cat = tab.dataset.cat;
+function setTab(cat) {
+  $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
   $("#empanadasBlock").classList.toggle("hidden", cat === "facturas");
   $("#facturasBlock").classList.toggle("hidden", cat === "empanadas");
-}));
+}
+$$(".tab").forEach(tab => tab.addEventListener("click", () => setTab(tab.dataset.cat)));
+$$(".tile[data-go]").forEach(t => t.addEventListener("click", () => setTab(t.dataset.go)));
+
+/* ---------- contacto ---------- */
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = [
+    "¡Hola La Criolla!",
+    $("#cMsg").value || "Quisiera más información.",
+    "",
+    `Nombre: ${$("#cName").value}`,
+    `Ciudad: ${$("#cCity").value}`
+  ].join("\n");
+  window.open(waLink(msg), "_blank", "noopener");
+});
 
 /* ---------- navegación ---------- */
-const burger = $("#burger"), menu = $("#menu");
+const burger = $("#burger"), drawer = $("#drawer");
+function closeDrawer() {
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  burger.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
 burger.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
-  burger.setAttribute("aria-expanded", open);
+  const open = !drawer.classList.contains("open");
+  drawer.classList.toggle("open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  burger.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
 });
-$$("#menu a").forEach(a => a.addEventListener("click", () => {
-  menu.classList.remove("open"); burger.setAttribute("aria-expanded", false);
-}));
+$$("#drawer a").forEach(a => a.addEventListener("click", closeDrawer));
+window.addEventListener("resize", () => { if (innerWidth >= 980) closeDrawer(); });
 window.addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 10), { passive: true });
 
 const sections = $$("main section[id]");
 const navObs = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (en.isIntersecting) {
-      $$("#menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+      $$(".menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
     }
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 sections.forEach(s => navObs.observe(s));
+
+/* ---------- el botón de WhatsApp siempre debe estar visible ---------- */
+function ensureWhatsApp() {
+  let wa = document.getElementById("waFloat");
+  if (!wa) {
+    wa = document.createElement("a");
+    wa.id = "waFloat";
+    wa.className = "wa-float";
+    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola La Criolla, quiero hacer un pedido")}`;
+    wa.target = "_blank"; wa.rel = "noopener";
+    wa.setAttribute("aria-label", "Escribir por WhatsApp");
+    wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
+  }
+  if (!document.body.contains(wa)) document.body.appendChild(wa);
+  wa.style.removeProperty("display");
+  wa.hidden = false;
+}
+["load", "resize", "orientationchange", "pageshow", "visibilitychange"].forEach(ev => window.addEventListener(ev, ensureWhatsApp));
+setInterval(ensureWhatsApp, 5000);
 
 /* ---------- reveal al hacer scroll ---------- */
 const observer = new IntersectionObserver(entries => {
