@@ -13,7 +13,7 @@
   --coffee:#75604D;
   --charcoal:#292720;
   --navy:#5A0D1E;            /* burdeos profundo: títulos y fondos oscuros */
-  --blue:#286898;             /* azul del logo (Cocina Argentina) */
+  --blue:#3479AD;             /* azul del logo (Cocina Argentina) */
   --navy-2:#44081A;
   --sky:#94D2F2;              /* celeste del logo */
   --bordo:#7C0F22;            /* bordó: acento sobrio, solo sobre fondos claros */
@@ -92,11 +92,11 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--navy);line-heig
 .nav a.active{border-bottom-color:var(--bordo)}
 .nav .nav-faq{display:none}
 .bar-right{display:none;align-items:center;justify-content:space-between;gap:12px;flex:1}
-.city-switch{display:inline-flex;border:1px solid var(--navy);background:var(--navy);border-radius:2px;overflow:hidden}
+.city-switch{display:inline-flex;border:1px solid var(--navy);background:var(--ivory);border-radius:2px;overflow:hidden}
 .city-switch button{background:#fff;border:0;padding:8px 14px;min-height:38px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--navy);cursor:pointer;transition:background .2s,color .2s}
 .city-switch button[data-city-set="bogota"]{background:var(--bordo);color:var(--ivory)}
 .city-switch button[data-city-set="medellin"]{background:var(--blue);color:var(--ivory)}
-.city-switch button[aria-pressed="false"]{opacity:.92}
+.city-switch button[aria-pressed="false"]{opacity:1}
 .city-switch button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ivory)}
 .drawer .city-switch{border-color:rgba(245,240,231,.6)}
 .cart-link{display:inline-flex;white-space:nowrap;order:-1;align-items:center;gap:8px;text-decoration:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--navy);padding:8px 4px}
@@ -398,7 +398,7 @@ input.invalid,select.invalid{border-color:#b0482b}
 @media (min-width:960px){.hero-seal{width:120px;height:120px;top:0;right:4%}}
 
 /* Repulgue (trenza de empanada) */
-.sec-head::before,.about-text::before,.events-text::before{content:'';display:block;width:108px;height:12px;margin:0 auto 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'%3E%3Cpath d='M0 6C4.5 0 4.5 0 9 6S13.5 12 18 6' fill='none' stroke='%23B8893B' stroke-width='1.6'/%3E%3Cpath d='M0 6C4.5 12 4.5 12 9 6S13.5 0 18 6' fill='none' stroke='%23D9B56A' stroke-width='1.6'/%3E%3C/svg%3E") 0 0/18px 12px repeat-x}
+.sec-head::before,.about-text::before,.events-text::before{content:'';display:block;width:min(260px,70%);aspect-ratio:720/69;margin:0 auto 20px;background:url(public/ornamento-repulgue.png) center/contain no-repeat}
 .about-text::before,.events-text::before{margin-left:0}
 
 /* Ticket */
