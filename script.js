@@ -176,7 +176,13 @@
             '<output>' + state.cart[p.id] + '</output>' +
             '<button type="button" data-act="plus" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button></div></li>';
         }).join('');
-        return '<div class="sum-cat"><div class="sum-head"><h4>' + esc(c.name) + '</h4>' + chip + '</div><ul>' + lines + '</ul></div>';
+        var slots = '';
+        if (c.min) {
+          for (var k = 0; k < c.min; k++) slots += '<i class="' + (k < u ? 'on' : '') + '"></i>';
+          if (u > c.min) slots += '<b>+' + (u - c.min) + '</b>';
+          slots = '<div class="dozen" aria-hidden="true">' + slots + '</div>';
+        }
+        return '<div class="sum-cat"><div class="sum-head"><h4>' + esc(c.name) + '</h4>' + chip + '</div>' + slots + '<ul>' + lines + '</ul></div>';
       }).join('');
     }
     var t = totalUnits();
@@ -189,6 +195,15 @@
     var st = $('#orderStatus');
     st.setAttribute('data-s', state.status);
     st.textContent = state.status === 'enviada' ? 'Enviada · pendiente' : 'Borrador';
+    updatePreview();
+    var nc = $('#navCount');
+    if (nc && state.lastTotal !== undefined && state.lastTotal !== t) { nc.classList.remove('bump'); void nc.offsetWidth; nc.classList.add('bump'); }
+    state.lastTotal = t;
+  }
+  function updatePreview() {
+    var pre = $('#msgPreview'); if (!pre) return;
+    if (!totalUnits()) { pre.textContent = 'Agrega productos y verás aquí el mensaje listo para enviar.'; return; }
+    try { pre.textContent = buildOrderMessage().replace(/\*/g, ''); } catch (e) { pre.textContent = ''; }
   }
 
   function renderAll(focusId, focusAct) {
@@ -313,9 +328,9 @@
     });
     L.push('*Total de unidades:* ' + totalUnits());
     L.push('Tipo: ' + (isLarge() ? 'Pedido grande / evento (1 semana de anticipación)' : 'Pedido pequeño (3 días de anticipación)'));
-    L.push('Fecha deseada: ' + fmtLong.format(parseISO(state.date)));
+    L.push('Fecha deseada: ' + (state.date ? fmtLong.format(parseISO(state.date)) : '(por elegir)'));
     var z = $('#oZone').value.trim(); if (z) L.push('Zona de entrega: ' + z);
-    L.push('Nombre: ' + $('#oName').value.trim());
+    L.push('Nombre: ' + ($('#oName').value.trim() || '(por completar)'));
     var n = $('#oNotes').value.trim(); if (n) L.push('Notas: ' + n);
     L.push('');
     L.push('Entiendo que mi solicitud queda pendiente de confirmación.');
@@ -503,8 +518,28 @@
       var rv = new IntersectionObserver(function (en) {
         en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rv.unobserve(x.target); } });
       }, { threshold: 0.12 });
-      $$('.reveal:not(.in)').forEach(function (r) { rv.observe(r); });
+      $$('.reveal:not(.in)').forEach(function (r, i) { r.style.setProperty('--d', ((i % 3) * 0.12) + 's'); rv.observe(r); });
     } else { $$('.reveal').forEach(function (r) { r.classList.add('in'); }); }
+
+    ['#oName', '#oZone', '#oNotes'].forEach(function (s) { var e = $(s); if (e) e.addEventListener('input', updatePreview); });
+    // Paralaje suave en fotos de categoría
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+          var vh = window.innerHeight;
+          $$('.cat-media img').forEach(function (im) {
+            var r = im.parentNode.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > vh) return;
+            var p = (r.top + r.height / 2 - vh / 2) / vh;
+            im.style.transform = 'scale(1.08) translateY(' + (p * -14).toFixed(1) + 'px)';
+          });
+          ticking = false;
+        });
+      }, { passive: true });
+    }
 
     // Seguro: el botón de WhatsApp siempre debe existir y verse
     setInterval(function () {

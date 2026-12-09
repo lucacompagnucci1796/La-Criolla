@@ -20,8 +20,8 @@ window.LC_CONFIG = {
     },
     medellin: {
       name: "Medellín",
-      phone: "+54 9 11 2703-4558",
-      whatsapp: "5491127034558"
+      phone: "+57 301 806 2703",
+      whatsapp: "573018062703"
     }
   },
 
@@ -81,8 +81,8 @@ window.LC_CONFIG = {
     },
     {
       id: "alfajorcitos",
-      group: "dulces",
-      kicker: "Dulces",
+      group: "panaderia",
+      kicker: "Panadería",
       name: "Alfajorcitos de maicena",
       description: "Rellenos de dulce de leche, con terminación tradicional de coco.",
       image: "public/images/alfajorcitos-maicena.jpg",
@@ -92,8 +92,8 @@ window.LC_CONFIG = {
     },
     {
       id: "facturas",
-      group: "dulces",
-      kicker: "Dulces · Panadería argentina",
+      group: "panaderia",
+      kicker: "Panadería argentina",
       name: "Facturas argentinas",
       description: "Facturas con crema pastelera. Las variedades exactas se confirman con cada pedido.",
       image: "public/images/facturas-crema-pastelera.jpg",
@@ -103,14 +103,91 @@ window.LC_CONFIG = {
     },
     {
       id: "cookies",
-      group: "dulces",
-      kicker: "Dulces",
+      group: "panaderia",
+      kicker: "Panadería",
       name: "Cookies artesanales",
       description: "Cookies de estilo artesanal. Los sabores se confirman con cada pedido.",
       image: "public/images/cookies-artesanales.jpg",
       alt: "Cookies artesanales con chips de chocolate, recién horneadas",
       min: 6,
       minPending: false
+    },
+    {
+      id: "torta-caprese",
+      group: "panaderia",
+      kicker: "Tartas · Sin gluten",
+      name: "Tarta caprese",
+      description: "Con harina de almendras y chocolate amargo, endulzada con panela. Rinde 8 porciones.",
+      image: "public/images/torta-caprese.jpg",
+      alt: "Porción de tarta caprese con azúcar impalpable, sobre una mesa de madera",
+      min: null,
+      minPending: true
+    },
+    {
+      id: "pasta-frola",
+      group: "panaderia",
+      kicker: "Tartas · Postre tradicional argentino",
+      name: "Pasta frola con dulce de guayaba",
+      description: "Postre tradicional argentino, relleno de dulce de guayaba.",
+      image: "public/images/pasta-frola.jpg",
+      alt: "Pasta frola con enrejado de masa y relleno de dulce",
+      min: null,
+      minPending: true
+    },
+    {
+      id: "torta-cerezas",
+      group: "panaderia",
+      kicker: "Tortas",
+      name: "Torta Selva Negra",
+      description: "Bizcochuelo de chocolate, crema chantilly, fresas y cerezas.",
+      image: "public/images/torta-chocolate-cerezas.jpg",
+      alt: "Torta Selva Negra con crema y cerezas por encima",
+      min: null,
+      minPending: true
+    },
+    {
+      id: "tarta-chocolate",
+      group: "panaderia",
+      kicker: "Tortas",
+      name: "Torta Cabsha",
+      description: "Con arequipe y ganache de chocolate semiamargo.",
+      image: "public/images/tarta-chocolate-dulce-de-leche.jpg",
+      alt: "Torta Cabsha con ganache de chocolate y arequipe, cortada",
+      min: null,
+      minPending: true
+    },
+    {
+      id: "pan",
+      group: "panaderia",
+      kicker: "Panadería",
+      name: "Pan integral de masa madre",
+      description: "Pan integral de masa madre.",
+      image: "public/images/pan-artesanal.jpg",
+      alt: "Panes integrales de masa madre sobre una tabla de madera",
+      min: null,
+      minPending: true
+    },
+    {
+      id: "cocadas",
+      group: "panaderia",
+      kicker: "Dulces",
+      name: "Coquitos",
+      description: "Coco rallado, huevos y panela.",
+      image: "public/images/cocadas-coco.jpg",
+      alt: "Coquitos dorados de coco en un plato de vidrio",
+      min: null,
+      minPending: true
+    },
+    {
+      id: "tartines",
+      group: "compartir",
+      kicker: "Saladas · Para reuniones",
+      name: "Tartines",
+      description: "Tartines de jamón y queso, y de espinaca y queso. Pedido mínimo por confirmar.",
+      image: "public/images/tartines-reales.jpg",
+      alt: "Tartines gratinados de jamón y queso y de espinaca y queso, servidos en platos blancos",
+      min: null,
+      minPending: true
     },
     {
       id: "focaccia",
@@ -152,7 +229,7 @@ window.LC_CONFIG = {
     { id: "all", label: "Todo" },
     { id: "empanadas", label: "Empanadas" },
     { id: "choripan", label: "Choripán" },
-    { id: "dulces", label: "Dulces" },
+    { id: "panaderia", label: "Panadería y tortas" },
     { id: "compartir", label: "Para compartir" }
   ],
 
@@ -162,7 +239,8 @@ window.LC_CONFIG = {
             la web lo mostrará automáticamente.
      available: false lo oculta del pedido sin borrarlo. */
   products: [
-    { id: "empanada-carne-criolla", category: "empanadas", name: "Carne criolla", description: "La variedad protagonista.", price: null, available: true },
+    { id: "empanada-carne-criolla", category: "empanadas", name: "Carne", description: "Con especias, cebolla y huevo.", price: 8000, available: true },
+    { id: "empanada-espinaca",      category: "empanadas", name: "Espinaca",      description: "Con dos variedades de queso y salsa bechamel.", price: 8000, available: true },
     { id: "empanada-vegetariana",   category: "empanadas", name: "Vegetariana",   description: "", price: null, available: true },
     { id: "empanada-caprese",       category: "empanadas", name: "Caprese",       description: "", price: null, available: true },
     { id: "empanada-queso-cebolla", category: "empanadas", name: "Queso y cebolla", description: "", price: null, available: true },
@@ -172,6 +250,16 @@ window.LC_CONFIG = {
     { id: "alfajorcitos-maicena",   category: "alfajorcitos", name: "Alfajorcitos de maicena", description: "Dulce de leche y coco.", price: null, available: true },
     { id: "facturas-crema",         category: "facturas",     name: "Facturas con crema pastelera", description: "", price: null, available: true },
     { id: "cookies-artesanales",    category: "cookies",      name: "Cookies artesanales", description: "", price: null, available: true },
+
+    { id: "torta-caprese",     category: "torta-caprese",   name: "Tarta caprese", description: "", price: null, available: true },
+    { id: "pasta-frola",       category: "pasta-frola",     name: "Pasta frola con dulce de guayaba", description: "", price: null, available: true },
+    { id: "torta-cerezas",     category: "torta-cerezas",   name: "Torta Selva Negra", description: "", price: null, available: true },
+    { id: "tarta-chocolate",   category: "tarta-chocolate", name: "Torta Cabsha", description: "", price: null, available: true },
+    { id: "pan-artesanal",     category: "pan",             name: "Pan integral de masa madre", description: "", price: null, available: true },
+    { id: "cocadas",           category: "cocadas",         name: "Coquitos", description: "", price: null, available: true },
+
+    { id: "tartin-jamon-queso", category: "tartines", name: "Tartín de jamón y queso", description: "", price: null, available: true },
+    { id: "tartin-espinaca-queso", category: "tartines", name: "Tartín de espinaca y queso", description: "", price: null, available: true },
 
     { id: "focaccia-artesanal",     category: "focaccia",   name: "Focaccia artesanal", description: "", price: null, available: true },
     { id: "sandwich-focaccia",      category: "sandwiches", name: "Sándwich de focaccia", description: "Ejemplo: jamón y queso.", price: null, available: true },
