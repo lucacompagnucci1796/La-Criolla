@@ -530,7 +530,7 @@
         if (ticking) return; ticking = true;
         requestAnimationFrame(function () {
           var vh = window.innerHeight;
-          $$('.cat-media img').forEach(function (im) {
+          $$('.cat-media img, .mendoza img').forEach(function (im) {
             var r = im.parentNode.getBoundingClientRect();
             if (r.bottom < 0 || r.top > vh) return;
             var p = (r.top + r.height / 2 - vh / 2) / vh;
