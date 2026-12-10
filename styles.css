@@ -95,7 +95,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--navy);line-heig
 .bar-right{display:none;align-items:center;justify-content:space-between;gap:12px;flex:1}
 .city-switch{display:inline-flex;border:1px solid var(--navy);background:var(--ivory);border-radius:2px;overflow:hidden}
 .city-switch button{background:#fff;border:0;padding:8px 14px;min-height:38px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--navy);cursor:pointer;transition:background .2s,color .2s}
-.city-switch button[data-city-set="bogota"]{background:var(--bordo);color:var(--ivory)}
+.city-switch button[data-city-set="cali"]{background:var(--bordo);color:var(--ivory)}
 .city-switch button[data-city-set="medellin"]{background:var(--blue);color:var(--ivory)}
 .city-switch button[aria-pressed="false"]{opacity:1}
 .city-switch button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ivory)}

@@ -11,7 +11,7 @@ No necesitas crear un repositorio nuevo: usa el mismo que ya tienes.
 5. Espera 1–2 minutos y recarga tu enlace de GitHub Pages. Se actualiza solo.
 
 ## Qué se edita (todo en `config.js`)
-- Números de WhatsApp de Bogotá y Medellín.
+- Números de WhatsApp de Cali y Medellín.
 - Productos, mínimos por categoría y precios (`price: null` = "valor por confirmar"; escribe un número en COP y se mostrará).
 - Plazos (3 días pedidos pequeños / 7 días grandes), fechas bloqueadas y capacidad por fecha.
 - `largeOrderUnits`: cantidad desde la cual un pedido es "grande" (hoy sin definir).
@@ -37,7 +37,7 @@ Todo se edita en **`config.js`** (un solo archivo):
 - **Precios (COP):** en cada categoría, `price` (1 unidad o preparación completa) y `packs` (presentaciones de 6 y 12). Para cambiar un precio, cambia el número y guarda.
 - **Mínimos:** `min: 6` es **orientativo**, no bloquea el pedido. `min: null` = se pide por unidad o completa.
 - **Fechas bloqueadas:** `rules.blockedDates: ["2026-12-25"]`. Anticipación: `leadDaysSmall` (3) y `leadDaysLarge` (7).
-- **WhatsApp:** `cities.bogota` y `cities.medellin` (cada ciudad tiene su número).
+- **WhatsApp:** `cities.cali` y `cities.medellin` (cada ciudad tiene su número).
 - **Textos informativos:** `texts` (mínimos, producción limitada, nota de precios).
 - **Fotos:** reemplaza el archivo en `public/images/` con el mismo nombre y cambia `photo: "ilustrativa"` por `photo: "real"` para quitar la etiqueta "Foto ilustrativa".
 

@@ -13,17 +13,17 @@ window.LC_CONFIG = {
      whatsapp: solo dígitos, con código de país (formato wa.me).
      phone: cómo se muestra en la web.
      Cada ciudad tiene su propio número: no se mezclan. */
-  defaultCity: "bogota",
+  defaultCity: "cali",
   cities: {
-    bogota: {
-      name: "Bogotá",
-      phone: "+57 302 257 4270",
-      whatsapp: "573022574270"
+    cali: {
+      name: "Cali",
+      phone: "+57 302 257 4280",
+      whatsapp: "573022574280"
     },
     medellin: {
       name: "Medellín",
-      phone: "+57 350 464 5346",
-      whatsapp: "573504645346"
+      phone: "+57 302 257 4280",
+      whatsapp: "573022574280"
     }
   },
 
