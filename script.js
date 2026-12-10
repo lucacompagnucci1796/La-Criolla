@@ -63,37 +63,68 @@
   function totalUnits() {
     return Object.keys(state.cart).reduce(function (s, k) { return s + state.cart[k]; }, 0);
   }
-  // Primer "+" en una categoría vacía = salta al mínimo; después de a 1.
-  // "−" cuando el producto tiene justo el mínimo y está solo: vacía a 0.
+  // "+" y "−" cambian de a 1 unidad. Los mínimos son orientativos: no bloquean.
   function change(id, dir) {
     var p = prodById(id); if (!p) return;
-    var c = catById(p.category);
     var cur = state.cart[id] || 0;
-    var total = catUnits(c.id);
-    var min = c.min || 0;
-    var next = cur;
-    if (dir > 0) {
-      next = (total === 0 && min > 0) ? min : cur + 1;
-    } else {
-      if (min > 0 && total === min && cur === min) next = 0;
-      else next = Math.max(0, cur - 1);
-    }
-    if (next <= 0) delete state.cart[id]; else state.cart[id] = Math.min(next, 999);
+    var next = Math.max(0, Math.min(999, cur + dir));
+    if (next <= 0) delete state.cart[id]; else state.cart[id] = next;
     state.status = 'borrador';
     $('#orderSent').hidden = true;
     save();
     renderAll(id);
   }
+  function removeItem(id) {
+    delete state.cart[id];
+    state.status = 'borrador';
+    $('#orderSent').hidden = true;
+    save();
+    renderAll();
+  }
+
+  /* ---------- Precios ---------- */
+  // Costo estimado de una categoría: combina presentaciones (p. ej. 12, 6, 1)
+  // buscando el menor valor. Las variedades de una categoría se suman juntas.
+  function catCost(c, qty) {
+    if (c.price == null) return null;
+    if (!qty) return 0;
+    var dp = [0], i, j, best, packs = c.packs || [];
+    for (i = 1; i <= qty; i++) {
+      best = dp[i - 1] + c.price;
+      for (j = 0; j < packs.length; j++) {
+        if (packs[j].qty <= i) best = Math.min(best, dp[i - packs[j].qty] + packs[j].price);
+      }
+      dp[i] = best;
+    }
+    return dp[qty];
+  }
+  function totalCost() {
+    var t = 0, unknown = false;
+    cats.forEach(function (c) {
+      var u = catUnits(c.id); if (!u) return;
+      var k = catCost(c, u);
+      if (k == null) unknown = true; else t += k;
+    });
+    return { total: t, partial: unknown };
+  }
+  function presentations(c) {
+    var out = [];
+    if (c.price != null) out.push({ label: c.unit === 'completa' ? 'Completa' : '1 unidad', price: c.price });
+    (c.packs || []).forEach(function (p) { out.push({ label: p.qty + ' unidades', price: p.price }); });
+    return out;
+  }
+  function belowMin(c) { var u = catUnits(c.id); return !!(c.min && u > 0 && u < c.min); }
 
   /* ---------- Plazos ---------- */
   function isLarge() {
     var big = CFG.rules.largeOrderUnits;
-    return state.isEvent || (big && totalUnits() >= big);
+    return state.isEvent || isBulk();
   }
+  function isBulk() { var big = CFG.rules.largeOrderUnits; return !!(big && totalUnits() > big); }
   function leadDays() { return isLarge() ? CFG.rules.leadDaysLarge : CFG.rules.leadDaysSmall; }
 
   /* ---------- Catálogo ---------- */
-  function money(n) { return '$' + Number(n).toLocaleString('es-CO') + ' COP'; }
+  function money(n) { return '$' + Number(n).toLocaleString('es-CO'); }
 
   function renderTabs() {
     var el = $('#tabs');
@@ -107,7 +138,6 @@
     return '<li class="item">' +
       '<span class="item-name">' + esc(p.name) + '</span>' +
       (p.description ? '<span class="item-desc">' + esc(p.description) + '</span>' : '') +
-      '<span class="item-price">' + (p.price != null ? money(p.price) : 'Valor por confirmar') + '</span>' +
       '<div class="stepper" role="group" aria-label="Cantidad de ' + esc(p.name) + '">' +
       '<button type="button" data-act="minus" data-id="' + esc(p.id) + '" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
       '<output aria-live="off">' + n + '</output>' +
@@ -115,21 +145,34 @@
       '</div></li>';
   }
 
-  function minText(c) {
-    return c.min ? 'Mínimo ' + c.min + ' unidades' : 'Mínimo por confirmar';
+  function factsHTML(c) {
+    var f = [];
+    if (c.min) f.push('Mínimo orientativo: ' + c.min + ' unidades');
+    else f.push(c.unit === 'completa' ? 'Se encarga completa' : 'Se encarga por unidad');
+    if (c.min) f.push('Puedes combinar variedades');
+    return '<ul class="facts">' + f.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+  }
+  function priceHTML(c) {
+    var pr = presentations(c);
+    if (!pr.length) return '<p class="pricebox pending">Valor por confirmar</p>';
+    return '<ul class="pricebox" aria-label="Precios de ' + esc(c.name) + ' en pesos colombianos">' + pr.map(function (x) {
+      return '<li><span>' + esc(x.label) + '</span><b>' + money(x.price) + '</b></li>';
+    }).join('') + '</ul>';
   }
 
   function renderCatalog() {
     var html = cats.filter(function (c) { return state.group === 'all' || c.group === state.group; }).map(function (c) {
       var items = prods.filter(function (p) { return p.category === c.id; });
       if (!items.length) return '';
+      var badge = c.photo === 'real' ? '' : '<span class="photo-badge">Foto ilustrativa</span>';
       return '<article class="cat reveal in" data-cat="' + esc(c.id) + '">' +
-        '<figure class="cat-media"><img src="' + esc(c.image) + '" alt="' + esc(c.alt) + '" width="500" height="500"></figure>' +
+        '<figure class="cat-media"><img src="' + esc(c.image) + '" alt="' + esc(c.alt) + '" width="500" height="500">' + badge + '</figure>' +
         '<div class="cat-body">' +
         '<p class="kicker">' + esc(c.kicker) + '</p>' +
         '<h3>' + esc(c.name) + '</h3>' +
         '<p class="cat-desc">' + esc(c.description) + '</p>' +
-        '<ul class="facts"><li>' + esc(minText(c)) + '</li>' + (c.min ? '<li>Puedes combinar variedades</li>' : '') + '</ul>' +
+        priceHTML(c) +
+        factsHTML(c) +
         '<ul class="items">' + items.map(itemHTML).join('') + '</ul>' +
         '<p class="min-status" data-status-for="' + esc(c.id) + '"></p>' +
         '</div></article>';
@@ -149,12 +192,13 @@
   function updateMinStatus() {
     cats.forEach(function (c) {
       var el = $('[data-status-for="' + c.id + '"]'); if (!el) return;
-      var u = catUnits(c.id);
+      var u = catUnits(c.id), k = catCost(c, u);
       el.className = 'min-status';
       if (!u) { el.textContent = ''; return; }
-      if (c.min && u < c.min) { el.classList.add('warn'); el.textContent = 'Faltan ' + (c.min - u) + ' para el mínimo de ' + c.min + '.'; }
-      else if (c.min) { el.classList.add('ok'); el.textContent = u + ' unidades · mínimo cumplido.'; }
-      else { el.textContent = u + ' unidades · el mínimo se confirma por WhatsApp.'; }
+      var txt = u + (c.unit === 'completa' ? (u === 1 ? ' completa' : ' completas') : (u === 1 ? ' unidad' : ' unidades')) + (k != null ? ' · ' + money(k) + ' (estimado)' : '');
+      if (c.min && u < c.min) { el.classList.add('soft'); txt += ' · Por debajo del mínimo orientativo de ' + c.min + ': si lo combinas con otros productos podemos ofrecerte menos. Lo confirmamos.'; }
+      else if (c.min) { el.classList.add('ok'); txt += ' · Mínimo orientativo cumplido.'; }
+      el.textContent = txt;
     });
   }
 
@@ -166,27 +210,30 @@
       box.innerHTML = '<div class="sum-empty">Aún no has agregado productos. <a href="#catalogo">Ir al catálogo</a></div>';
     } else {
       box.innerHTML = used.map(function (c) {
-        var u = catUnits(c.id), chip;
-        if (c.min && u < c.min) chip = '<span class="chip warn">Faltan ' + (c.min - u) + ' para el mínimo de ' + c.min + '</span>';
-        else if (c.min) chip = '<span class="chip ok">Mínimo cumplido</span>';
-        else chip = '<span class="chip">Mínimo por confirmar</span>';
+        var u = catUnits(c.id), k = catCost(c, u), chip = '';
+        if (c.min && u < c.min) chip = '<span class="chip info">Mínimo orientativo ' + c.min + '</span>';
+        else if (c.min) chip = '<span class="chip ok">Mínimo orientativo cumplido</span>';
         var lines = prods.filter(function (p) { return p.category === c.id && state.cart[p.id]; }).map(function (p) {
-          return '<li><span>' + esc(p.name) + '</span><div class="stepper" role="group" aria-label="Cantidad de ' + esc(p.name) + '">' +
+          return '<li><span>' + esc(p.name) + '</span><div class="line-ctl"><div class="stepper" role="group" aria-label="Cantidad de ' + esc(p.name) + '">' +
             '<button type="button" data-act="minus" data-id="' + esc(p.id) + '" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
             '<output>' + state.cart[p.id] + '</output>' +
-            '<button type="button" data-act="plus" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button></div></li>';
+            '<button type="button" data-act="plus" data-id="' + esc(p.id) + '" aria-label="Agregar una unidad de ' + esc(p.name) + '">+</button></div>' +
+            '<button type="button" class="rm" data-remove="' + esc(p.id) + '" aria-label="Eliminar ' + esc(p.name) + ' del pedido">Quitar</button></div></li>';
         }).join('');
         var slots = '';
         if (c.min) {
-          for (var k = 0; k < c.min; k++) slots += '<i class="' + (k < u ? 'on' : '') + '"></i>';
+          for (var q = 0; q < c.min; q++) slots += '<i class="' + (q < u ? 'on' : '') + '"></i>';
           if (u > c.min) slots += '<b>+' + (u - c.min) + '</b>';
           slots = '<div class="dozen" aria-hidden="true">' + slots + '</div>';
         }
-        return '<div class="sum-cat"><div class="sum-head"><h4>' + esc(c.name) + '</h4>' + chip + '</div>' + slots + '<ul>' + lines + '</ul></div>';
+        return '<div class="sum-cat"><div class="sum-head"><h4>' + esc(c.name) + '</h4><span class="sub-money">' + (k != null ? money(k) : 'Por confirmar') + '</span></div>' + (chip ? '<div class="sum-chip">' + chip + '</div>' : '') + slots + '<ul>' + lines + '</ul></div>';
       }).join('');
     }
-    var t = totalUnits();
+    var t = totalUnits(), tc = totalCost();
     $('#sumTotal').textContent = t;
+    $('#sumMoney').textContent = t ? money(tc.total) + (tc.partial ? ' +' : '') : '$0';
+    var warn = cats.some(belowMin);
+    $('#minNotice').hidden = !warn;
     $('#navCount').textContent = t;
     $('#navCount').setAttribute('data-zero', t === 0 ? 'true' : 'false');
     $('#miniUnits').textContent = t;
@@ -274,7 +321,7 @@
 
   function updateCalNote() {
     var n = leadDays();
-    $('#calNote').textContent = 'Se muestran las fechas que cumplen el plazo (' + n + ' días de anticipación' + (isLarge() ? ' para pedidos grandes o eventos' : ' para pedidos pequeños') + '). La disponibilidad se confirma por WhatsApp.';
+    $('#calNote').textContent = 'Se muestran las fechas que cumplen el plazo (' + n + ' días de anticipación' + (isLarge() ? ' para pedidos grandes o eventos' : ' para pedidos pequeños') + '). La disponibilidad se confirma por WhatsApp.' + (isBulk() ? ' ' + CFG.texts.pedidoGrande : '');
   }
 
   function calKeys(e) {
@@ -316,24 +363,34 @@
   /* ---------- Mensajes de WhatsApp ---------- */
   function buildOrderMessage() {
     var L = [];
-    L.push('*Solicitud de pedido · La Criolla*');
+    var name = $('#oName').value.trim();
+    L.push('¡Hola! Quiero realizar un pedido en La Criolla.');
+    if (name) L.push('Nombre: ' + name);
+    L.push('');
     L.push('Ciudad: ' + CFG.cities[state.city].name);
     L.push('');
+    L.push('Mi pedido:');
     cats.forEach(function (c) {
       var lines = prods.filter(function (p) { return p.category === c.id && state.cart[p.id]; });
       if (!lines.length) return;
-      L.push('*' + c.name + '* (' + catUnits(c.id) + ' u.)');
+      var u = catUnits(c.id), k = catCost(c, u);
+      L.push('*' + c.name + '* · ' + u + (c.unit === 'completa' ? (u === 1 ? ' completa' : ' completas') : ' u.') + (k != null ? ' · ' + money(k) : ' · valor por confirmar'));
       lines.forEach(function (p) { L.push('• ' + p.name + ': ' + state.cart[p.id]); });
-      L.push('');
+      if (belowMin(c)) L.push('  (por debajo del mínimo orientativo de ' + c.min + '; sujeto a confirmación)');
     });
-    L.push('*Total de unidades:* ' + totalUnits());
-    L.push('Tipo: ' + (isLarge() ? 'Pedido grande / evento (1 semana de anticipación)' : 'Pedido pequeño (3 días de anticipación)'));
-    L.push('Fecha deseada: ' + (state.date ? fmtLong.format(parseISO(state.date)) : '(por elegir)'));
-    var z = $('#oZone').value.trim(); if (z) L.push('Zona de entrega: ' + z);
-    L.push('Nombre: ' + ($('#oName').value.trim() || '(por completar)'));
-    var n = $('#oNotes').value.trim(); if (n) L.push('Notas: ' + n);
     L.push('');
-    L.push('Entiendo que mi solicitud queda pendiente de confirmación.');
+    var tc = totalCost();
+    L.push('Total estimado: ' + money(tc.total) + ' COP' + (tc.partial ? ' (más productos con valor por confirmar)' : ''));
+    L.push('');
+    L.push('Fecha deseada: ' + (state.date ? fmtLong.format(parseISO(state.date)) : 'a coordinar'));
+    if (state.isEvent) L.push('Es un pedido para un evento o reunión.');
+    if (isBulk()) L.push('Pedido grande (' + totalUnits() + ' unidades): plazo y condiciones a acordar.');
+    var z = $('#oZone').value.trim(); if (z) L.push('Zona o barrio de entrega: ' + z);
+    var n = $('#oNotes').value.trim();
+    L.push('Observaciones: ' + (n || '-'));
+    L.push('');
+    L.push('Entiendo que el pedido queda pendiente de confirmación.');
+    L.push('¡Quedo atento/a a la confirmación!');
     return L.join('\n');
   }
 
@@ -371,13 +428,6 @@
     e.preventDefault();
     var errs = [];
     if (!totalUnits()) errs.push({ msg: 'Agrega al menos un producto desde el catálogo.', target: 'catalogo' });
-    cats.forEach(function (c) {
-      var u = catUnits(c.id);
-      if (c.min && u > 0 && u < c.min) errs.push({ msg: c.name + ': faltan ' + (c.min - u) + ' unidades para el mínimo de ' + c.min + '.', target: 'catalogo' });
-    });
-    if (!$('#oName').value.trim()) errs.push({ msg: 'Escribe tu nombre.', target: 'oName' });
-    if (!state.date) errs.push({ msg: 'Elige una fecha que cumpla el plazo.', target: 'calendar' });
-    $('#oName').classList.toggle('invalid', !$('#oName').value.trim());
     if (showErrors($('#orderErrors'), errs)) return;
 
     var url = waLink(state.city, buildOrderMessage());
@@ -436,6 +486,7 @@
     $('#eDate').min = iso(addDays(startOfDay(new Date()), CFG.rules.leadDaysLarge));
 
     $('#oEvent').checked = state.isEvent;
+    $$('[data-text]').forEach(function (el) { var t = CFG.texts && CFG.texts[el.getAttribute('data-text')]; if (t) el.textContent = t; });
     renderTabs();
     renderCatalog();
     renderSummary();
@@ -449,6 +500,8 @@
       var t = e.target;
       var step = t.closest && t.closest('[data-act]');
       if (step) { change(step.getAttribute('data-id'), step.getAttribute('data-act') === 'plus' ? 1 : -1); return; }
+      var rm = t.closest && t.closest('[data-remove]');
+      if (rm) { removeItem(rm.getAttribute('data-remove')); return; }
       var tab = t.closest && t.closest('.tab');
       if (tab) { state.group = tab.getAttribute('data-group'); renderTabs(); renderCatalog(); return; }
       var cs = t.closest && t.closest('[data-city-set]');
@@ -492,7 +545,6 @@
       calView = null; save(); renderCalendar(); updateCalNote();
       if (state.isEvent) toast('Para eventos: al menos ' + CFG.rules.leadDaysLarge + ' días de anticipación');
     });
-    $('#oName').addEventListener('input', function () { this.classList.remove('invalid'); });
 
     $('#orderForm').addEventListener('submit', submitOrder);
     $('#eventForm').addEventListener('submit', submitEvent);

@@ -27,3 +27,18 @@ GitHub Pages es un sitio sin servidor: las reglas (mínimo de 6, plazos) se vali
 
 ## Banner de la bandera
 Están los 4 banners en `public/banners/`. El que se usa es el 1. Para cambiarlo, en `styles.css` busca `banner-1` (aparece dos veces, la versión de celular `-m` y la de computador) y cambia el número por 2, 3 o 4.
+
+---
+
+## Actualización: catálogo con precios y mínimos flexibles
+
+Todo se edita en **`config.js`** (un solo archivo):
+
+- **Precios (COP):** en cada categoría, `price` (1 unidad o preparación completa) y `packs` (presentaciones de 6 y 12). Para cambiar un precio, cambia el número y guarda.
+- **Mínimos:** `min: 6` es **orientativo**, no bloquea el pedido. `min: null` = se pide por unidad o completa.
+- **Fechas bloqueadas:** `rules.blockedDates: ["2026-12-25"]`. Anticipación: `leadDaysSmall` (3) y `leadDaysLarge` (7).
+- **WhatsApp:** `cities.bogota` y `cities.medellin` (cada ciudad tiene su número).
+- **Textos informativos:** `texts` (mínimos, producción limitada, nota de precios).
+- **Fotos:** reemplaza el archivo en `public/images/` con el mismo nombre y cambia `photo: "ilustrativa"` por `photo: "real"` para quitar la etiqueta "Foto ilustrativa".
+
+Los totales son **estimados**: combinan automáticamente las presentaciones (por ejemplo, 12 empanadas = $84.000; 7 = $45.000 + $8.000). El pedido siempre queda pendiente de confirmación manual.

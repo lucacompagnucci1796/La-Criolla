@@ -54,7 +54,7 @@
     <a class="brand" href="#inicio" aria-label="La Criolla · Cocina Argentina, ir al inicio"><span class="brand-name">La Criolla</span></a>
 
     <nav class="nav" aria-label="Principal">
-      <a href="#cocina">Nuestra cocina</a>
+      <a href="#cocina">Historia</a>
       <a href="#catalogo">Catálogo</a>
       <a href="#eventos">Eventos</a>
       <a href="#como-pedir">Cómo pedir</a>
@@ -78,7 +78,7 @@
 <!-- Menú móvil -->
 <div class="drawer" id="drawer" aria-hidden="true">
   <nav aria-label="Menú móvil">
-    <a href="#cocina">Nuestra cocina</a>
+    <a href="#cocina">Historia</a>
     <a href="#catalogo">Catálogo</a>
     <a href="#pedido">Mi pedido</a>
     <a href="#eventos">Eventos</a>
@@ -108,7 +108,7 @@
         </picture>
       </div>
       <h1 id="h1">La Criolla · Cocina argentina artesanal, hecha por encargo</h1>
-      <p class="hero-tag"><span class="script">Hecha por encargo, con presentación cuidada.</span></p>
+      <p class="hero-tag"><span class="script">Sabores que tienen historia, hechos para compartir.</span></p>
       <div class="hero-city" role="group" aria-label="Elige tu ciudad"><span>Tu ciudad</span><div class="city-switch"><button type="button" data-city-set="bogota" aria-pressed="true">Bogotá</button><button type="button" data-city-set="medellin" aria-pressed="false">Medellín</button></div></div>
       <div class="hero-cta">
         <a class="btn btn-vino" href="#catalogo">Ver catálogo</a>
@@ -135,24 +135,27 @@
     <p class="mendoza-sub">Cocina argentina · Mendoza</p>
     <a class="mendoza-link" href="#catalogo">Ver el catálogo</a>
   </div>
+  <span class="mendoza-note">Imagen ilustrativa</span>
 </section>
 
-<!-- ============ NUESTRA COCINA ============ -->
+<!-- ============ NUESTRA HISTORIA ============ -->
 <section class="section" id="cocina" aria-labelledby="cocina-t">
   <div class="wrap about">
     <div class="about-text reveal">
-      <p class="kicker">Nuestra cocina</p>
-      <h2 id="cocina-t">Una cocina pensada para <span class="script">compartir</span>.</h2>
-      <p class="lead">La Criolla es cocina artesanal argentina, elaborada por encargo. Cada pedido se planifica con anticipación para cuidar el sabor, la presentación y la atención.</p>
+      <p class="kicker">Nuestra historia</p>
+      <h2 id="cocina-t">Sabores que tienen historia, hechos para <span class="script">compartir</span>.</h2>
+      <p class="lead">La Criolla nace de nuestras raíces argentinas y de las ganas de compartir esos sabores que nos acompañaron toda la vida.</p>
+      <p class="story">Somos mendocinos viviendo en Colombia y encontramos en la cocina una manera de mantener vivas nuestras tradiciones, acercarnos a nuestra cultura y compartir un pedacito de Argentina con quienes nos rodean.</p>
+      <p class="story">Cada preparación se realiza artesanalmente, por encargo y con dedicación. Porque creemos que la comida no es solamente comida: también es recuerdo, encuentro y familia.</p>
       <ul class="pillars">
         <li><b>Elaboración por encargo</b><span>Cocinamos según las cantidades y la fecha que acordamos contigo.</span></li>
-        <li><b>Producción planificada</b><span>Trabajamos con anticipación para cuidar cada detalle.</span></li>
-        <li><b>Hecha para reunirse</b><span>Reuniones empresariales, cumpleaños, celebraciones y encuentros privados.</span></li>
+        <li><b>Producción artesanal y limitada</b><span>Por eso pedimos anticipación: así cuidamos cada detalle.</span></li>
+        <li><b>Hecha para reunirse</b><span>Reuniones, cumpleaños, celebraciones y encuentros privados.</span></li>
       </ul>
     </div>
     <div class="about-photos reveal" aria-hidden="true">
-      <img class="ph-a" src="public/images/alfajorcitos-maicena.jpg" width="500" height="505" alt="">
-      <img class="ph-b" src="public/images/focaccia-artesanal.jpg" width="500" height="506" alt="">
+      <img class="ph-a" src="public/images/tartines-reales.jpg" width="500" height="500" alt="">
+      <img class="ph-b" src="public/images/torta-chocolate-cerezas.jpg" width="500" height="500" alt="">
     </div>
   </div>
 </section>
@@ -163,7 +166,8 @@
     <header class="sec-head reveal">
       <p class="kicker">Catálogo</p>
       <h2 id="cat-t">Elige lo que <span class="script">quieres</span> pedir</h2>
-      <p class="sub">Agrega cantidades y revisa tu pedido más abajo. Los valores se confirman al revisar tu solicitud.</p>
+      <p class="sub" data-text="minimosCatalogo"></p>
+      <p class="price-note" data-text="preciosNota"></p>
     </header>
 
     <div class="tabs reveal" id="tabs" role="group" aria-label="Filtrar catálogo"></div>
@@ -181,7 +185,7 @@
     <header class="sec-head reveal">
       <p class="kicker">Tu solicitud</p>
       <h2 id="ped-t">Mi pedido</h2>
-      <p class="sub">Revisa las cantidades, elige tu ciudad y una fecha. Tu solicitud queda <b>pendiente de confirmación</b> hasta que revisemos disponibilidad, logística y condiciones.</p>
+      <p class="sub">Arma tu pedido, elige tu ciudad y, si quieres, una fecha. Tu solicitud queda <b>pendiente de confirmación</b>: La Criolla revisa disponibilidad y condiciones, y te responde por WhatsApp.</p>
     </header>
 
     <div class="order-grid">
@@ -192,6 +196,9 @@
         </div>
         <div id="orderSummary"></div>
         <div class="total-row"><span>Total de unidades</span><b id="sumTotal">0</b></div>
+        <div class="total-row money"><span>Total estimado (COP)</span><b id="sumMoney">$0</b></div>
+        <p class="soft-note" id="minNotice" hidden>Algunos productos están por debajo del mínimo orientativo. Puedes enviar el pedido igual: confirmaremos si podemos aceptarlo según el resto de tu solicitud.</p>
+        <p class="tiny">Valores orientativos en COP, sujetos a confirmación.</p>
         <button type="button" class="link-btn" id="clearCart">Vaciar pedido</button>
       </div>
 
@@ -206,17 +213,17 @@
           </div>
         </fieldset>
 
-        <label class="field">Nombre
-          <input id="oName" name="name" autocomplete="name" placeholder="Tu nombre" required>
+        <label class="field">Nombre <small>(opcional)</small>
+          <input id="oName" name="name" autocomplete="name" placeholder="Tu nombre">
         </label>
 
         <label class="check">
           <input type="checkbox" id="oEvent">
-          <span>Es un pedido para un evento o una reunión <small>Para eventos pedimos al menos 1 semana de anticipación.</small></span>
+          <span>Es un pedido para un evento o una reunión <small>Para eventos tomamos 1 semana de referencia y lo acordamos contigo.</small></span>
         </label>
 
         <div class="field">
-          <span class="label-like" id="calLabel">Fecha deseada</span>
+          <span class="label-like" id="calLabel">Fecha deseada <small>(opcional)</small></span>
           <div class="calendar" id="calendar" aria-labelledby="calLabel"></div>
           <p class="cal-note" id="calNote"></p>
           <p class="cal-picked" id="calPicked" aria-live="polite"></p>
@@ -260,7 +267,7 @@
       <h2 id="ev-t">Para reuniones, cumpleaños y <span class="script">celebraciones</span>.</h2>
       <p class="lead">Hacemos pedidos para eventos: reuniones empresariales, cumpleaños, celebraciones y encuentros privados. Si tu pedido es grande o personalizado, cuéntanos qué necesitas y te respondemos con una propuesta.</p>
       <ul class="ticks">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pedidos grandes: al menos 1 semana de anticipación.</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pedidos grandes (más de 50 unidades) y eventos: 1 semana de referencia; el plazo y las condiciones se acuerdan contigo según la cantidad.</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Atención en Bogotá y Medellín.</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Propuesta y condiciones confirmadas por WhatsApp.</li>
       </ul>
@@ -314,12 +321,29 @@
     </header>
     <ol class="steps">
       <li class="reveal"><span class="n">1</span><h3>Elige tus productos</h3><p>Explora el catálogo y agrega las cantidades que quieras.</p></li>
-      <li class="reveal"><span class="n">2</span><h3>Respeta los mínimos</h3><p>Empanadas, alfajorcitos, facturas y cookies: mínimo 6 unidades. No se aceptan unidades sueltas por debajo del mínimo.</p></li>
-      <li class="reveal"><span class="n">3</span><h3>Ciudad y fecha</h3><p>Elige Bogotá o Medellín. Pedidos pequeños, con al menos 3 días de anticipación; pedidos grandes, 1 semana.</p></li>
+      <li class="reveal"><span class="n">2</span><h3>Mínimos orientativos</h3><p>La mayoría de las preparaciones se piden desde 6 unidades. Si combinas productos, podemos ofrecerte menos de algunos adicionales.</p></li>
+      <li class="reveal"><span class="n">3</span><h3>Ciudad y fecha</h3><p>Elige Bogotá o Medellín. Pedidos pequeños, con al menos 3 días de anticipación; pedidos grandes (más de 50 unidades) y eventos, 1 semana de referencia, acordada contigo según la cantidad.</p></li>
       <li class="reveal"><span class="n">4</span><h3>Envía tu solicitud</h3><p>Queda pendiente de confirmación hasta revisar disponibilidad, logística y condiciones.</p></li>
       <li class="reveal"><span class="n">5</span><h3>Confirmamos contigo</h3><p>Te indicamos el método de pago y coordinamos la entrega.</p></li>
     </ol>
-    <p class="note reveal">Choripán, focaccia, sándwiches de focaccia y raspaditas mendocinas: el pedido mínimo y el formato de venta se confirman por WhatsApp.</p>
+    <p class="note reveal" data-text="produccionLimitada"></p>
+  </div>
+</section>
+
+<!-- ============ SABORES CON HISTORIA ============ -->
+<section class="section" id="sabores" aria-labelledby="sab-t">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">Identidad argentina</p>
+      <h2 id="sab-t">Sabores con <span class="script">historia</span></h2>
+    </header>
+    <div class="stories">
+      <article class="story-card reveal"><h3>Empanadas argentinas</h3><p>Un clásico de las mesas argentinas. Cada región tiene sus propias recetas, rellenos y formas de preparación. Son parte de nuestras reuniones y de nuestra identidad gastronómica.</p></article>
+      <article class="story-card reveal"><h3>Alfajores de maicena</h3><p>Un clásico de la pastelería argentina. Suaves, delicados y rellenos de dulce de leche, son uno de esos sabores que nos recuerdan a casa.</p></article>
+      <article class="story-card reveal"><h3>Facturas</h3><p>Presentes en desayunos y meriendas, las facturas forman parte de la tradición panadera argentina y de esos momentos que siempre invitan a compartir.</p></article>
+      <article class="story-card reveal"><h3>Choripán</h3><p>Un protagonista de las reuniones al aire libre y de la cultura del asado argentino. Sencillo, sabroso y profundamente ligado a nuestros encuentros.</p></article>
+      <article class="story-card reveal"><h3>Raspaditas mendocinas</h3><p>Una preparación tradicional de nuestra identidad mendocina, que queremos compartir y acercar a quienes extrañan los sabores de nuestra tierra.</p></article>
+    </div>
   </div>
 </section>
 
@@ -332,8 +356,8 @@
       <h2 id="faq-t">Lo que <span class="script">más</span> nos preguntan</h2>
     </header>
     <div class="faq reveal">
-      <details><summary>¿Con cuánta anticipación debo pedir?</summary><p>Los pedidos pequeños se hacen con un mínimo de <b>3 días</b> de anticipación. Los pedidos grandes y los eventos, con <b>1 semana</b>.</p></details>
-      <details><summary>¿Cuál es el pedido mínimo?</summary><p>Empanadas, alfajorcitos, facturas y cookies se piden <b>desde 6 unidades por categoría</b>, y puedes combinar variedades. En choripán, focaccia, sándwiches y raspaditas el mínimo se confirma por WhatsApp.</p></details>
+      <details><summary>¿Con cuánta anticipación debo pedir?</summary><p>Los pedidos pequeños se hacen con un mínimo de <b>3 días</b> de anticipación. Los pedidos grandes (más de 50 unidades) y los eventos tienen <b>1 semana</b> de referencia, pero el plazo y las condiciones se <b>acuerdan contigo según la cantidad</b>: no es lo mismo un pedido de 100 unidades que uno de 350.</p></details>
+      <details><summary>¿Cuál es el pedido mínimo?</summary><p>La mayoría de las preparaciones tienen un mínimo orientativo de <b>6 unidades</b> por producto. Tortas, tartas, pan y focaccia se encargan completas o por unidad. Si combinas varios productos en un mismo pedido, podemos aceptar cantidades menores de algunos adicionales: <b>puedes enviar tu solicitud igual</b> y te confirmamos.</p></details>
       <details><summary>¿Mi solicitud queda confirmada al enviarla?</summary><p>No todavía. Queda <b>pendiente de confirmación</b> hasta que revisemos disponibilidad, logística y condiciones. Te respondemos por WhatsApp.</p></details>
       <details><summary>¿En qué ciudades trabajan?</summary><p>En <b>Bogotá y Medellín</b>. Cada ciudad tiene su propio número de WhatsApp; elige la tuya y te atendemos directamente.</p></details>
       <details><summary>¿Cómo se paga y cómo es la entrega?</summary><p>Después de la confirmación te indicamos el método de pago, la zona y el horario de entrega.</p></details>
@@ -377,7 +401,7 @@
       </div>
     </div>
     <nav class="foot-nav" aria-label="Pie de página">
-      <a href="#cocina">Nuestra cocina</a>
+      <a href="#cocina">Historia</a>
       <a href="#catalogo">Catálogo</a>
       <a href="#pedido">Mi pedido</a>
       <a href="#eventos">Eventos</a>

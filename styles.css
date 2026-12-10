@@ -458,3 +458,32 @@ input.invalid,select.invalid{border-color:#b0482b}
   *{animation:none !important;transition:none !important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Catálogo con precios ---------- */
+.pricebox{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pricebox li{display:flex;flex-direction:column;gap:2px;min-width:92px;padding:8px 12px;border:1px solid var(--blue);background:#fff}
+.pricebox li span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--coffee)}
+.pricebox li b{font-family:var(--serif);font-size:1.45rem;line-height:1.05;color:var(--bordo);font-weight:600}
+.pricebox.pending{font-size:.9rem;color:var(--coffee)}
+.price-note{margin:10px auto 0;max-width:62ch;font-size:.8rem;letter-spacing:.04em;color:var(--blue);font-weight:600}
+.sec-head .sub[data-text]{font-size:.95rem}
+.photo-badge{position:absolute;left:10px;top:10px;z-index:2;padding:5px 9px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;background:rgba(41,39,32,.72);backdrop-filter:blur(2px)}
+.min-status.soft{color:var(--coffee)}
+.chip.info{border-color:var(--blue);color:var(--blue);background:#eaf3f9}
+.sum-chip{margin:-2px 0 8px}
+.sub-money{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--bordo)}
+.line-ctl{display:flex;align-items:center;gap:10px}
+.rm{background:none;border:0;padding:6px 2px;min-height:36px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--coffee);text-decoration:underline;cursor:pointer}
+.rm:hover{color:var(--bordo)}
+.total-row.money{border-top:0;margin-top:0;padding-top:6px}
+.total-row.money b{color:var(--navy)}
+.soft-note{margin-top:12px;padding:10px 12px;font-size:.84rem;line-height:1.5;color:var(--coffee);background:#eaf3f9;border-left:3px solid var(--blue)}
+.story{margin-top:14px;color:var(--coffee);max-width:60ch}
+.stories{display:grid;gap:0;max-width:900px;margin:0 auto}
+.story-card{padding:24px 0;border-top:1px solid var(--line)}
+.story-card:last-child{border-bottom:1px solid var(--line)}
+.story-card h3{font-size:1.6rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.story-card p{color:var(--coffee);max-width:64ch}
+@media (min-width:760px){.stories{grid-template-columns:1fr 1fr;column-gap:56px}.story-card:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--line)}}
+.mendoza-note{position:absolute;right:12px;bottom:10px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tabs{flex-wrap:wrap}
