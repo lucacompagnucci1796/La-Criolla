@@ -22,8 +22,8 @@ window.LC_CONFIG = {
     },
     medellin: {
       name: "Medellín",
-      phone: "+57 301 806 2703",
-      whatsapp: "573018062703"
+      phone: "+57 350 464 5346",
+      whatsapp: "573504645346"
     }
   },
 
@@ -173,7 +173,7 @@ window.LC_CONFIG = {
       alt: "Tarta caprese con azúcar impalpable y cacao, dentro de su caja",
       photo: "real",
       unit: "completa", min: null,
-      price: 75000, packs: []
+      price: 58000, packs: []
     },
     {
       id: "pasta-frola", group: "pasteleria",
@@ -184,7 +184,7 @@ window.LC_CONFIG = {
       alt: "Pasta frola con enrejado de masa y relleno de dulce",
       photo: "ilustrativa",
       unit: "completa", min: null,
-      price: 52000, packs: []
+      price: 38000, packs: []
     },
     {
       id: "torta-cerezas", group: "pasteleria",
@@ -195,7 +195,7 @@ window.LC_CONFIG = {
       alt: "Torta Selva Negra con crema y cerezas por encima",
       photo: "real",
       unit: "completa", min: null,
-      price: 88000, packs: []
+      price: 75000, packs: []
     },
     {
       id: "tarta-chocolate", group: "pasteleria",
@@ -206,7 +206,7 @@ window.LC_CONFIG = {
       alt: "Torta de chocolate con ganache y arequipe, cortada",
       photo: "ilustrativa",
       unit: "completa", min: null,
-      price: 88000, packs: []
+      price: 70000, packs: []
     },
     {
       id: "cookies", group: "pasteleria",
@@ -228,7 +228,7 @@ window.LC_CONFIG = {
       alt: "Coquitos dorados de coco en un plato de vidrio",
       photo: "ilustrativa",
       unit: "unidad", min: 6,
-      price: 3500, packs: []
+      price: 2000, packs: []
     },
 
     {
